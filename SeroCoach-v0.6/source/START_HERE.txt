@@ -63,7 +63,7 @@ QUICK START ON A WINDOWS PC (2 minutes)
        ANTHROPIC_API_KEY = your key      (ANTHROPIC_BASE_URL too, only if you use a gateway)
      Without a key it still opens, in OFFLINE demo mode with a simulated coach.
   3. Double-click  "Start Sero Coach.bat"   -> the glasses view opens in a Chrome window.
-     The first start installs 5 small Python packages for you (pillow, truststore, edge-tts, numpy, pymupdf).
+     The first start installs 6 small Python packages for you (pillow, truststore, edge-tts, numpy, pymupdf, tzdata).
   4. Optional: drag a PDF book onto "Add a Book.bat" so the coach can answer from it.
 
 USING IT
