@@ -1,0 +1,572 @@
+{
+ "idle": {
+  "kind": "idle",
+  "loop": true,
+  "shot": "full",
+  "seconds": 39.933,
+  "text": "",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 600
+ },
+ "happy": {
+  "kind": "emotion",
+  "loop": true,
+  "shot": "full",
+  "seconds": 21.0,
+  "text": "",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 316
+ },
+ "talk": {
+  "kind": "talk",
+  "loop": true,
+  "shot": "full",
+  "seconds": 29.133,
+  "text": "",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 438
+ },
+ "say_hello": {
+  "kind": "phrase",
+  "loop": false,
+  "shot": "full",
+  "seconds": 6.367,
+  "text": "Hi, I'm Hale. Let's build a day that actually works for you.",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 191,
+  "voice": "en-IN-NeerjaExpressiveNeural"
+ },
+ "say_first": {
+  "kind": "phrase",
+  "loop": false,
+  "shot": "full",
+  "seconds": 6.267,
+  "text": "Pick the hard thing. We start there, before anything else.",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 188,
+  "voice": "en-IN-NeerjaExpressiveNeural"
+ },
+ "say_five": {
+  "kind": "phrase",
+  "loop": false,
+  "shot": "full",
+  "seconds": 7.767,
+  "text": "Just five minutes. Set a timer and begin. That's all I'm asking.",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 233,
+  "voice": "en-IN-NeerjaExpressiveNeural"
+ },
+ "say_small": {
+  "kind": "phrase",
+  "loop": false,
+  "shot": "full",
+  "seconds": 6.3,
+  "text": "Too big? Then we make it smaller, until starting is easy.",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 189,
+  "voice": "en-IN-NeerjaExpressiveNeural"
+ },
+ "say_plan": {
+  "kind": "phrase",
+  "loop": false,
+  "shot": "full",
+  "seconds": 7.367,
+  "text": "When the clock says nine, you open the file. Decide it now, not later.",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 221,
+  "voice": "en-IN-NeerjaExpressiveNeural"
+ },
+ "say_friction": {
+  "kind": "phrase",
+  "loop": false,
+  "shot": "full",
+  "seconds": 5.567,
+  "text": "Make the good habit easy, and the distraction a little harder to reach.",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 167,
+  "voice": "en-IN-NeerjaExpressiveNeural"
+ },
+ "say_noguilt": {
+  "kind": "phrase",
+  "loop": false,
+  "shot": "full",
+  "seconds": 7.2,
+  "text": "Missed a day? No guilt. We simply start again, right here.",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 216,
+  "voice": "en-IN-NeerjaExpressiveNeural"
+ },
+ "say_welldone": {
+  "kind": "phrase",
+  "loop": false,
+  "shot": "full",
+  "seconds": 5.8,
+  "text": "Done is better than perfect. That was real progress.",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 174,
+  "voice": "en-IN-NeerjaExpressiveNeural"
+ },
+ "say_checkin": {
+  "kind": "phrase",
+  "loop": false,
+  "shot": "full",
+  "seconds": 6.567,
+  "text": "What's the one thing you keep putting off? Tell me, and we'll plan it.",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 197,
+  "voice": "en-IN-NeerjaExpressiveNeural"
+ },
+ "say_bye": {
+  "kind": "phrase",
+  "loop": false,
+  "shot": "full",
+  "seconds": 6.167,
+  "text": "Good work. Same time tomorrow, and we'll keep building.",
+  "topZ": 182.1342029611983,
+  "bottomZ": -11.795077584274722,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 185,
+  "voice": "en-IN-NeerjaExpressiveNeural"
+ },
+ "close_idle": {
+  "kind": "close",
+  "loop": true,
+  "shot": "close",
+  "seconds": 39.933,
+  "text": "",
+  "topZ": 183.24279383569086,
+  "bottomZ": 132.33244727377752,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   960,
+   1280
+  ],
+  "fps": 30,
+  "frames": 600
+ },
+ "close_talk": {
+  "kind": "close",
+  "loop": true,
+  "shot": "close",
+  "seconds": 29.133,
+  "text": "",
+  "topZ": 183.24279383569086,
+  "bottomZ": 132.33244727377752,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   960,
+   1280
+  ],
+  "fps": 30,
+  "frames": 438
+ },
+ "ex_wave_hello": {
+  "kind": "gesture",
+  "loop": false,
+  "shot": "wide",
+  "seconds": 6.1,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 183
+ },
+ "ex_wave_bye": {
+  "kind": "gesture",
+  "loop": false,
+  "shot": "wide",
+  "seconds": 3.933,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 118
+ },
+ "ex_cheer": {
+  "kind": "gesture",
+  "loop": false,
+  "shot": "wide",
+  "seconds": 1.167,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 35
+ },
+ "ex_celebrate": {
+  "kind": "gesture",
+  "loop": false,
+  "shot": "wide",
+  "seconds": 14.9,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 447
+ },
+ "ex_victory_pose": {
+  "kind": "gesture",
+  "loop": false,
+  "shot": "wide",
+  "seconds": 11.9,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 357
+ },
+ "ex_bow": {
+  "kind": "gesture",
+  "loop": false,
+  "shot": "wide",
+  "seconds": 4.467,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 134
+ },
+ "ex_jumping_jacks": {
+  "kind": "exercise",
+  "loop": true,
+  "shot": "wide",
+  "seconds": 7.667,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 230
+ },
+ "ex_squats": {
+  "kind": "exercise",
+  "loop": true,
+  "shot": "wide",
+  "seconds": 4.4,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 132
+ },
+ "ex_stretch_arms": {
+  "kind": "exercise",
+  "loop": true,
+  "shot": "wide",
+  "seconds": 5.167,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 155
+ },
+ "ex_march": {
+  "kind": "exercise",
+  "loop": true,
+  "shot": "wide",
+  "seconds": 14.9,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 447
+ },
+ "ex_jog": {
+  "kind": "exercise",
+  "loop": true,
+  "shot": "wide",
+  "seconds": 6.033,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 181
+ },
+ "ex_boxing": {
+  "kind": "exercise",
+  "loop": true,
+  "shot": "wide",
+  "seconds": 7.367,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 221
+ },
+ "ex_kick_karate": {
+  "kind": "gesture",
+  "loop": false,
+  "shot": "wide",
+  "seconds": 11.833,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 355
+ },
+ "ex_dance_hiphop": {
+  "kind": "exercise",
+  "loop": true,
+  "shot": "wide",
+  "seconds": 11.9,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 357
+ },
+ "ex_dance_disco": {
+  "kind": "exercise",
+  "loop": true,
+  "shot": "wide",
+  "seconds": 11.9,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 357
+ },
+ "ex_dance_salsa": {
+  "kind": "exercise",
+  "loop": true,
+  "shot": "wide",
+  "seconds": 9.9,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 297
+ },
+ "ex_tai_chi": {
+  "kind": "exercise",
+  "loop": true,
+  "shot": "wide",
+  "seconds": 14.9,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 447
+ },
+ "ex_shrug": {
+  "kind": "gesture",
+  "loop": false,
+  "shot": "wide",
+  "seconds": 5.733,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 172
+ },
+ "ex_point": {
+  "kind": "gesture",
+  "loop": false,
+  "shot": "wide",
+  "seconds": 2.733,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 82
+ },
+ "ex_flex": {
+  "kind": "gesture",
+  "loop": false,
+  "shot": "wide",
+  "seconds": 7.667,
+  "text": "",
+  "topZ": 235.9924298288002,
+  "bottomZ": -32.89578034092979,
+  "eyeZ": 163.7876205547342,
+  "res": [
+   1440,
+   2560
+  ],
+  "fps": 30,
+  "frames": 230
+ }
+}

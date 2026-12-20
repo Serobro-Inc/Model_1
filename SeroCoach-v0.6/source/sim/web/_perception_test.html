@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sero perception test bench</title>
+<style>
+  body{margin:0;background:#111;color:#ddd;font:13px system-ui}
+  #wrap{position:relative;width:640px;height:480px;margin:10px}
+  video{width:640px;height:480px;object-fit:contain;background:#000;display:block}
+  #log{margin:10px;white-space:pre-wrap;font:11px ui-monospace,monospace;max-height:300px;overflow:auto}
+  #src{display:none}
+</style></head>
+<body>
+<!-- Standalone bench for perception.js + voice_emotion.js (used by sim/tests/uitest_perception.py).
+     A canvas showing test images is fed into a <video> through captureStream, like a webcam would be. -->
+<div id="wrap"><video id="cam" autoplay muted playsinline></video></div>
+<canvas id="src" width="640" height="480"></canvas>
+<div><button id="settings">Settings</button> press P for the overlay</div>
+<div id="log"></div>
+<script type="module">
+import SeroPerception from './perception.js';
+import SeroVoice from './voice_emotion.js';
+import SeroPerceptionPanel from './perception_panel.js';
+
+const cv = document.getElementById('src'), g = cv.getContext('2d'), video = document.getElementById('cam');
+const logEl = document.getElementById('log');
+const log = (...a) => { logEl.textContent += a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' ') + '\n'; };
+const events = { command: [], gesture: [], text: [], hazard: [], sound: [], event: [], error: [], face: [] };
+let scene = { kind: 'blank' };
+const imgs = {};
+const T = window.TEST = {
+  gaze: { x: 0.5, y: 0.5, fix_ms: 0 }, ctx: {}, motion: { state: 'still' }, events, log,
+  loadImg(url) {
+    if (imgs[url]) return imgs[url];
+    return imgs[url] = new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('img ' + url)); im.src = url; });
+  },
+  async show(url, crop, fit = 'contain') { const im = await T.loadImg(url); scene = { kind: 'img', im, crop, fit }; await T.frames(4); },
+  async sign(text) { scene = { kind: 'sign', text }; await T.frames(4); },
+  blank() { scene = { kind: 'blank' }; },
+  setGaze(x, y, fix_ms = 0) { T.gaze = { x, y, fix_ms }; },
+  frames(n = 2) { return new Promise(r => setTimeout(r, n * 70)); },
+  wait(ms) { return new Promise(r => setTimeout(r, ms)); },
+  async until(fn, ms = 15000, step = 100) { const t0 = performance.now(); for (;;) { let v; try { v = await fn(); } catch (e) { v = null; } if (v) return v; if (performance.now() - t0 > ms) return null; await T.wait(step); } },
+};
+
+function draw() {
+  g.fillStyle = '#202020'; g.fillRect(0, 0, 640, 480);
+  if (scene.kind === 'img') {
+    const im = scene.im, c = scene.crop || [0, 0, im.naturalWidth, im.naturalHeight];
+    const s = scene.fit === 'cover' ? Math.max(640 / c[2], 480 / c[3]) : Math.min(640 / c[2], 480 / c[3]);
+    const w = c[2] * s, h = c[3] * s;
+    g.drawImage(im, c[0], c[1], c[2], c[3], (640 - w) / 2, (480 - h) / 2, w, h);
+  } else if (scene.kind === 'sign') {
+    g.fillStyle = '#d9d4c7'; g.fillRect(0, 0, 640, 480);
+    g.fillStyle = '#0b6b3a'; g.fillRect(150, 160, 340, 150);
+    g.strokeStyle = '#fff'; g.lineWidth = 6; g.strokeRect(160, 170, 320, 130);
+    g.fillStyle = '#fff'; g.font = 'bold 76px Arial, Helvetica, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(scene.text, 320, 237);
+  }
+}
+setInterval(draw, 66); draw();
+video.srcObject = cv.captureStream(15);
+await video.play().catch(e => log('play', String(e)));
+
+for (const ev of ['command', 'gesture', 'text', 'hazard', 'error', 'face']) SeroPerception.on(ev, d => { events[ev].push(d); log(ev, d); });
+for (const ev of ['sound', 'event', 'error']) SeroVoice.on(ev, d => { (events[ev] = events[ev] || []).push(d); });
+
+T.initVision = async (tasks) => {
+  const t0 = performance.now();
+  const st = await SeroPerception.init(video, { getGaze: () => T.gaze, getContext: () => T.ctx, getMotion: () => T.motion,
+                                               commandsFrom: 'any', tasks, autoPause: false });
+  SeroPerception.start();
+  SeroPerceptionPanel.attach(video, { container: document.getElementById('wrap'), getGaze: () => T.gaze });
+  log('vision ready', Math.round(performance.now() - t0) + 'ms', st);
+  return st;
+};
+
+// audio graph: oscillators -> MediaStreamDestination -> SeroVoice (like a microphone stream)
+T.initAudio = async () => {
+  const ac = new AudioContext();
+  await ac.resume();
+  const dest = ac.createMediaStreamDestination();
+  const bus = ac.createGain(); bus.gain.value = 1; bus.connect(dest);
+  T.ac = ac; T.bus = bus;
+  const st = await SeroVoice.init(dest.stream, { audioContext: ac, getContext: () => T.ctx });
+  log('audio ready', st);
+  return st;
+};
+T.stopSound = () => { for (const n of T.nodes || []) { try { n.stop(); } catch (e) {} } T.nodes = []; };
+T.siren = (secs = 6) => {        // two-tone wail siren: 650..1500 Hz sweep, harmonics, ~3 s period
+  T.stopSound();
+  const ac = T.ac, t = ac.currentTime;
+  const o = ac.createOscillator(); o.type = 'sawtooth';
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4000;
+  const gn = ac.createGain(); gn.gain.value = 0.25;
+  o.frequency.setValueAtTime(650, t);
+  for (let k = 0; k < secs / 3 + 1; k++) { o.frequency.linearRampToValueAtTime(1500, t + k * 3 + 1.5); o.frequency.linearRampToValueAtTime(650, t + k * 3 + 3); }
+  o.connect(lp); lp.connect(gn); gn.connect(T.bus); o.start(t); o.stop(t + secs);
+  T.nodes = [o];
+};
+T.tone = (hz = 440, secs = 3) => {
+  T.stopSound(); const o = T.ac.createOscillator(); o.frequency.value = hz; const gn = T.ac.createGain(); gn.gain.value = 0.3;
+  o.connect(gn); gn.connect(T.bus); o.start(); o.stop(T.ac.currentTime + secs); T.nodes = [o];
+};
+// synthetic "voice": glottal pulse train through 3 formant filters, syllable-rate amplitude envelope, pitch contour
+T.voice = ({ f0 = 140, range = 2, rate = 4, level = 0.3, secs = 4, jitter = 0.0 } = {}) => {
+  T.stopSound();
+  const ac = T.ac, t = ac.currentTime;
+  const o = ac.createOscillator(); o.type = 'sawtooth';
+  const env = ac.createGain(); env.gain.value = 0;
+  const out = ac.createGain(); out.gain.value = level;
+  const merge = ac.createGain();
+  for (const [f, q, gain] of [[700, 6, 1], [1220, 8, 0.6], [2600, 10, 0.3]]) {
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q;
+    const gg = ac.createGain(); gg.gain.value = gain * 4; o.connect(bp); bp.connect(gg); gg.connect(merge);
+  }
+  merge.connect(env); env.connect(out); out.connect(T.bus);
+  const syl = 1 / rate;
+  for (let k = 0; k * syl < secs; k++) {
+    const s0 = t + k * syl;
+    env.gain.setValueAtTime(0.0, s0); env.gain.linearRampToValueAtTime(1.0, s0 + syl * 0.25);
+    env.gain.linearRampToValueAtTime(0.7, s0 + syl * 0.6); env.gain.linearRampToValueAtTime(0.0, s0 + syl * 0.9);
+    const st = (Math.sin(k * 1.7) * range) + (Math.random() - 0.5) * jitter * 12;
+    o.frequency.setValueAtTime(f0 * 2 ** (st / 12), s0);
+  }
+  o.start(t); o.stop(t + secs); T.nodes = [o];
+};
+T.offlineSirenBuffer = () => {    // deterministic 1 s buffer for YAMNet classifyBuffer
+  const sr = 16000, n = sr, a = new Float32Array(n);
+  let ph = 0;
+  for (let i = 0; i < n; i++) { const f = 650 + 850 * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / n)); ph += 2 * Math.PI * f / sr;
+    a[i] = 0.25 * (Math.sin(ph) + 0.5 * Math.sin(2 * ph) + 0.33 * Math.sin(3 * ph)); }
+  return SeroVoice.classifyBuffer(a, sr);
+};
+document.getElementById('settings').onclick = () => SeroPerceptionPanel.openSettings();
+window.TEST_READY = true;
+log('bench ready');
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sero Phone Link</string>
+    <string name="a11y_label">Sero Phone Link (glasses agent)</string>
+    <string name="a11y_description">Lets the Sero Coach agent on your smartglasses read what is on this screen and tap, type, scroll and open apps when you ask it to by voice. It only acts while Sero Phone Link is running and \"Allow the agent to control this phone\" is on. A red banner shows whenever the agent is in control. It asks you before sending, paying, deleting or anything else that cannot be undone. Turn this off at any time to remove control.</string>
+</resources>

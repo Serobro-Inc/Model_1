@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Cinema viewer</title>
+<script type="importmap">{"imports":{"three":"./deps/three-0.186.1/build/three.module.min.js","three/addons/":"./deps/three-0.186.1/addons/","talkinghead":"./deps/talkinghead/talkinghead.mjs"}}</script>
+<style>html,body{margin:0;height:100%;background:linear-gradient(#5b6b7c,#2e3640);overflow:hidden}#box{position:fixed;inset:0}</style></head>
+<body><div id="box"></div>
+<script type="module">
+// developer viewer for the cinematic mentor layer (lifelike/cinema.js): ?look=nova&cinema=1&clip=say_hello&close=0
+// loads the lifelike stage over a plain background, waits for the clip library, optionally plays a clip; title -> 'ready ...'
+import { installLifelike } from './lifelike.js';
+const q = new URLSearchParams(location.search);
+try { localStorage.setItem('sero.lifelike.cinema', JSON.stringify(q.get('cinema') !== '0')); } catch (e) { /* ignore */ }
+window.onerror = (m) => { document.title = 'error ' + m; };
+const api = installLifelike(document.getElementById('box'), { look: { preset: 'mh-nova', name: 'NOVA', cast: q.get('look') || 'nova' }, closeup: q.get('close') === '1' });
+setInterval(() => { const st = api.stage, m = st.main; if (!/^ready|^error/.test(document.title)) document.title = 'state loaded=' + (m && m.loaded) + ' loading=' + !!(m && m.loading) + ' failed=' + st.failed + ' idx=' + !!st.cinema.idx; }, 500);
+api.ready.then(async () => {
+  const st = api.stage;
+  for (let i = 0; i < 100 && !st.cinema.idx; i++) await new Promise(r => setTimeout(r, 100));
+  const clip = q.get('clip');
+  if (clip && st.cinema.has(clip)) st.cinema.playOnce(clip, false);
+  setTimeout(() => { const c = api.getCinema(); document.title = 'ready ' + JSON.stringify(c) + ' loop=' + st.cinema.loop + ' show=' + st.cinema.showing.toFixed(2) + ' active=' + st.cinema.active + ' loaded=' + st.main.loaded + ' world=' + st.world.visible + ' coach=' + !!st.coach + ' walk=' + st.state.walking + ' stunt=' + !!st.main.stuntS + ' 3d=' + st.main.group.visible; }, +(q.get('wait') || 4000));
+}).catch(e => { document.title = 'error ' + e; });
+</script></body></html>

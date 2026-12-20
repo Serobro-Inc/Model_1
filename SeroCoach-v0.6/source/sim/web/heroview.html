@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Hero viewer</title>
+<script type="importmap">{"imports":{"three":"./deps/three-0.186.1/build/three.module.min.js","three/addons/":"./deps/three-0.186.1/addons/"}}</script>
+<style>html,body{margin:0;height:100%;background:#2b2f38}canvas{display:block}</style></head>
+<body>
+<script type="module">
+// developer viewer for the heroforge GLBs: ?f=mh_nova.glb&view=front|side|face|back|hands&m=jawOpen:1,eyeBlinkLeft:1&yaw=0.4
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search), f = q.get('f') || 'mh_nova.glb', view = q.get('view') || 'front';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.setPixelRatio(1);
+r.toneMapping = THREE.AgXToneMapping; r.toneMappingExposure = 1.15; r.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#2b2f38');
+const pm = new THREE.PMREMGenerator(r); sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; sc.environmentIntensity = 0.55;
+const key = new THREE.DirectionalLight(0xfff1e0, 2.4); key.position.set(1.5, 3, 2.5); sc.add(key);
+const rim = new THREE.DirectionalLight(0xcfe4ff, 1.4); rim.position.set(-2, 2, -2.5); sc.add(rim);
+sc.add(new THREE.HemisphereLight(0xffffff, 0x404040, 0.5));
+const cam = new THREE.PerspectiveCamera(view === 'face' ? 22 : 30, innerWidth / innerHeight, 0.01, 50);
+new GLTFLoader().load('./deps/avatars/' + f, g => {
+  const root = g.scene; sc.add(root);
+  root.rotation.y = +(q.get('yaw') || 0);
+  const ms = (q.get('m') || '').split(',').filter(Boolean).map(s => s.split(':'));
+  root.traverse(o => { if (o.isMesh) { o.frustumCulled = false; if (o.morphTargetDictionary) for (const [k, v] of ms) { const i = o.morphTargetDictionary[k]; if (i != null) o.morphTargetInfluences[i] = +v; } } });
+  const box = new THREE.Box3().setFromObject(root), c = box.getCenter(new THREE.Vector3()), H = box.max.y - box.min.y;
+  const eye = root.getObjectByName('LeftEye'), ep = eye ? eye.getWorldPosition(new THREE.Vector3()) : c, hand = root.getObjectByName('LeftHand');
+  const zd = +(q.get('dist') || 0.55); if (view === 'face') { cam.position.set(ep.x - 0.032 + 0.0, ep.y - 0.02, ep.z + zd); cam.lookAt(ep.x - 0.032, ep.y - 0.03, ep.z); }
+  else if (view === 'side') { cam.position.set(c.x + H * 1.9, c.y, c.z); cam.lookAt(c); }
+  else if (view === 'back') { cam.position.set(c.x, c.y, c.z - H * 1.9); cam.lookAt(c); }
+  else if (view === 'hands') { const hp = hand.getWorldPosition(new THREE.Vector3()); cam.position.set(hp.x + 0.35, hp.y + 0.05, hp.z + 0.3); cam.lookAt(hp.x + 0.03, hp.y - 0.03, hp.z + 0.06); }
+  else if (view === 'bust') { cam.position.set(ep.x - 0.03, ep.y - 0.15, ep.z + 1.3); cam.lookAt(ep.x - 0.03, ep.y - 0.2, ep.z); }
+  else { cam.position.set(c.x, c.y, c.z + H * 1.9); cam.lookAt(c); }
+  r.render(sc, cam); document.title = 'ready';
+}, undefined, e => { document.title = 'error ' + e; });
+</script></body></html>

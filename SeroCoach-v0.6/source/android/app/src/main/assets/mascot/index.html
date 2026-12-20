@@ -1,0 +1,222 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<!-- Sero companion layer for the glasses HUD. Transparent page: only the lit pixels show on the waveguide.
+     Loaded through WebViewAssetLoader (https://appassets.androidplatform.net/assets/mascot/index.html?r=...&fps=...)
+     so ES modules work. Files are copied here by the Gradle task copySharedAssets:
+       r=lifelike : lifelike.js (sim/web, window.SeroLifelike) + talkinghead/*.mjs + three/build + three/addons (three 0.186.1)
+                    + avatars/mpfb.glb (CC0 default) + avatars/walking.fbx
+       r=cartoon  : mascot.js (sim/web, window.SeroCompanion) + three.module.min.js
+     Fallback chain: lifelike -> cartoon (native reloads the page) -> native Canvas figure (page reports "error").
+     Native -> page: seroConfig(json), seroState(json), seroSpeak(json {id, audio_b64, mime, words}), seroStopSpeak(), seroFps(n),
+                     seroVisual(json | null) (v0.6 explainer scene), seroVisualStep(i) (sentence i is being spoken)
+     Page -> native: SeroBridge.postMessage({event: page-ready|speak-done|error, ...}) -->
+<style>
+  html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+  #sero-stage{position:fixed;inset:0;background:transparent}
+</style>
+<script>
+  // ---- 1. renderer + import map, BEFORE any module loads (only one import map per page) ----
+  (function () {
+    const q = new URLSearchParams(location.search);
+    const r = q.get('r') === 'lifelike' ? 'lifelike' : 'cartoon';
+    window.SERO_RENDERER = r;
+    window.SERO_OPTS = {
+      fps: Math.max(0, Math.min(60, parseInt(q.get('fps') || '30', 10) || 30)),
+      maxAvatars: parseInt(q.get('max') || '1', 10) || 1,
+      avatarUrl: q.get('avatar') || 'avatars/mpfb.glb',
+      walkUrl: q.get('walk') || 'avatars/walking.fbx',
+      lowPower: q.get('low') === '1',
+    };
+    const map = r === 'lifelike'
+      ? { imports: { 'three': './three/build/three.module.min.js', 'three/addons/': './three/addons/',
+                     'talkinghead': './talkinghead/talkinghead.mjs', 'talkinghead/': './talkinghead/' } }
+      : { imports: { 'three': './three.module.min.js' } };
+    const s = document.createElement('script');
+    s.type = 'importmap';
+    s.textContent = JSON.stringify(map);
+    document.currentScript.after(s);
+
+    // ---- 2. global frame cap (DESIGN 11: 30 fps, 1 avatar on the Air3) - throttles every renderer's rAF loop ----
+    const raf = window.requestAnimationFrame.bind(window);
+    let fps = window.SERO_OPTS.fps, last = 0, nextId = 1, pumping = false;
+    let waiting = new Map();
+    function pump(t) {
+      if (fps <= 0) { setTimeout(() => raf(pump), 250); return; }
+      if (t - last >= 1000 / fps - 2) {
+        last = t;
+        const cbs = waiting; waiting = new Map();
+        for (const cb of cbs.values()) { try { cb(t); } catch (e) { console.error(e); } }
+      }
+      if (waiting.size) raf(pump); else pumping = false;
+    }
+    window.requestAnimationFrame = function (cb) {
+      const id = nextId++;
+      waiting.set(id, cb);
+      if (!pumping) { pumping = true; raf(pump); }
+      return id;
+    };
+    window.cancelAnimationFrame = function (id) { waiting.delete(id); };
+    window.seroFps = (n) => { fps = Math.max(0, Math.min(60, +n || 0)); return true; };
+
+    window.seroPost = (o) => { try { window.SeroBridge && window.SeroBridge.postMessage(JSON.stringify(o)); } catch (e) {} };
+    window.seroConfig = (json) => { try { Object.assign(window.SERO_OPTS, typeof json === 'string' ? JSON.parse(json) : json); } catch (e) {} return true; };
+    window.addEventListener('error', (e) => {
+      if (!window.SERO_READY) window.seroPost({ event: 'error', renderer: r, message: String(e.message || e) });
+    });
+  })();
+</script>
+</head>
+<body>
+<div id="sero-stage"></div>
+<div id="hud" style="position:fixed;inset:0;pointer-events:none;--inset:24px"></div>
+<script type="module">
+  // v0.6 explainer animations: loaded on its own so a scene still plays when the 3D renderer fails (canvas fallback)
+  import('./visual.js').then(() => {
+    if (window.SERO_OPTS && window.SERO_OPTS.lowPower) document.documentElement.classList.add('sero-air3');
+    window.seroVisual = (json) => { try { const v = typeof json === 'string' ? JSON.parse(json) : json;
+      if (!v) { window.SeroVisual.clear(); return true; } return window.SeroVisual.show(v.visual || v, { auto: v.auto || false, holdMs: v.holdMs || 20000 }); }
+      catch (e) { console.error(e); return false; } };
+    window.seroVisualStep = (i) => { try { window.SeroVisual.stepTo(+i || 0); } catch (e) {} return true; };
+  }).catch(e => console.warn('visual.js unavailable', e));
+</script>
+<script type="module">
+  const R = window.SERO_RENDERER, O = window.SERO_OPTS;
+  const post = window.seroPost;
+  const fail = (msg) => post({ event: 'error', renderer: R, fallback: R === 'lifelike' ? 'cartoon' : 'canvas', message: String(msg) });
+
+  function webglOk() {
+    try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
+  }
+
+  // Adapter: native bridge state -> companion API (same contract for SeroCompanion and SeroLifelike).
+  function bindState(api) {
+    let last = {};
+    window.seroState = (json) => {
+      const s = typeof json === 'string' ? JSON.parse(json) : json;
+      if (!api) return false;
+      api.update && api.update({ headYaw: s.headYaw, headPitch: s.headPitch, walking: s.walking, cadence: s.cadence, heading: s.heading });
+      if (s.look && JSON.stringify(s.look) !== JSON.stringify(last.look)) api.setLook && api.setLook(s.look);
+      if (s.emotion && s.emotion !== last.emotion) api.emote && api.emote(s.emotion);
+      if (s.gesture && s.gesture !== 'none' && (s.gesture !== last.gesture || s.gestureId !== last.gestureId)) api.gesture && api.gesture(s.gesture);
+      if (s.pointAt && (s.pointAtId !== last.pointAtId)) api.pointAt && api.pointAt(s.pointAt.x, s.pointAt.y);
+      if (s.speaking !== last.speaking && !window.SERO_TTS_ACTIVE) api.speak && api.speak(!!s.speaking);
+      if (s.breath !== last.breath) api.breath && api.breath(s.breath == null ? null : s.breath);
+      if (s.visible !== undefined && s.visible !== last.visible) api.setVisible && api.setVisible(!!s.visible);
+      if (s.coach && s.coach.id !== (last.coach && last.coach.id) && O.maxAvatars > 1) {
+        if (s.coach.id === 'main') api.dismissCoach && api.dismissCoach();
+        else api.callCoach && api.callCoach(s.coach.look || {}, s.coach.name || 'Coach', { from: 'left' });
+      }
+      last = s;
+      return true;
+    };
+  }
+
+  // Hub neural audio: lifelike -> speakTTS({audio, words}) lip-sync; cartoon -> <audio> + mouth flap.
+  function bindSpeak(api) {
+    let audioEl = null, curId = 0;
+    const done = (id) => { if (id && id === curId) { curId = 0; window.SERO_TTS_ACTIVE = false; api && api.speak && api.speak(false); post({ event: 'speak-done', id }); } };
+    window.seroStopSpeak = () => {
+      const id = curId;
+      try { audioEl && audioEl.pause(); } catch (e) {}
+      try { api && api.stopSpeaking && api.stopSpeaking(); } catch (e) {}
+      done(id);
+      return true;
+    };
+    window.seroSpeak = (json) => {
+      const p = typeof json === 'string' ? JSON.parse(json) : json;
+      const id = p.id || Date.now();
+      curId = id; window.SERO_TTS_ACTIVE = true;
+      const dataUrl = 'data:' + (p.mime || 'audio/mpeg') + ';base64,' + p.audio_b64;
+      const words = Array.isArray(p.words) ? p.words : [];
+      const lastW = words.length ? words[words.length - 1] : null;
+      const estMs = lastW ? lastW.offset_ms + lastW.duration_ms + 600 : 8000;
+      // live mentor (hub PC streams NOVA, her face already speaks this audio): just play the voice, no local lip-sync
+      if (p.live) {
+        try {
+          audioEl = audioEl || new Audio();
+          audioEl.src = dataUrl;
+          audioEl.onended = () => done(id);
+          audioEl.onerror = () => done(id);
+          const pr = audioEl.play();
+          if (pr && pr.catch) pr.catch(() => { window.SERO_TTS_ACTIVE = false; post({ event: 'speak-done', id, played: false }); curId = 0; });
+          setTimeout(() => done(id), estMs + 5000);
+          return true;
+        } catch (e) { window.SERO_TTS_ACTIVE = false; return false; }
+      }
+      if (api && typeof api.speakTTS === 'function') {
+        let r;
+        try { r = api.speakTTS({ audio: dataUrl, audio_b64: p.audio_b64, mime: p.mime || 'audio/mpeg', words }); }
+        catch (e) { console.error(e); window.SERO_TTS_ACTIVE = false; return false; }
+        if (r && typeof r.then === 'function') r.then(() => done(id), (e) => {
+          // e.g. AudioContext blocked: let native play the clip (MediaPlayer) instead
+          console.warn('speakTTS failed', e);
+          if (id === curId) { curId = 0; window.SERO_TTS_ACTIVE = false; post({ event: 'speak-done', id, played: false }); }
+        });
+        else setTimeout(() => done(id), estMs);
+        setTimeout(() => done(id), estMs + 5000); // safety net
+        return true;
+      }
+      try {
+        audioEl = audioEl || new Audio();
+        audioEl.src = dataUrl;
+        audioEl.onended = () => done(id);
+        audioEl.onerror = () => done(id);
+        api && api.speak && api.speak(true);
+        const pr = audioEl.play();
+        if (pr && pr.catch) pr.catch(() => { window.SERO_TTS_ACTIVE = false; post({ event: 'speak-done', id, played: false }); curId = 0; });
+        setTimeout(() => done(id), estMs + 5000);
+        return true;
+      } catch (e) { window.SERO_TTS_ACTIVE = false; return false; }
+    };
+  }
+
+  async function startLifelike() {
+    // sim/web/lifelike.js: export installLifelike(container, opts) -> window.SeroLifelike (+ SeroCompanion alias)
+    const mod = await import('./lifelike.js');
+    const avatarBase = O.avatarUrl.replace(/[^/]*$/, '');           // "avatars/"
+    const api = typeof mod.installLifelike === 'function'
+      ? mod.installLifelike(document.getElementById('sero-stage'), { avatarBase, walkUrl: O.walkUrl, maxTexture: O.lowPower ? 1024 : 2048, clipFormat: 'mp4' })
+      : window.SeroLifelike;
+    if (!api) throw new Error('SeroLifelike missing');
+    if (api.ready && typeof api.ready.then === 'function') await api.ready;
+    const st = api.stage;
+    if (st && st.failed) throw new Error('avatar failed: ' + st.failed);
+    if (st && st.renderer && O.lowPower) st.renderer.setPixelRatio(1);   // Air3: 1920x1080 at 1x is plenty
+    if (typeof api.stopSpeaking !== 'function' && typeof api.stopSpeech === 'function') api.stopSpeaking = api.stopSpeech;
+    return api;
+  }
+
+  async function startCartoon() {
+    await import('./mascot.js');            // installs window.SeroCompanion for #sero-stage
+    if (!window.SeroCompanion) throw new Error('SeroCompanion missing');
+    return window.SeroCompanion;
+  }
+
+  // live mentor stream (native polls the hub: window.seroLive({on, ss})); seroLiveShowing(): her stream is on screen now
+  function bindLive(api) {
+    window.seroLive = (json) => { try { const o = typeof json === 'string' ? JSON.parse(json) : json;
+      if (o.frame && api && api.setLiveFrame) api.setLiveFrame(o.frame);   // the framing the shared stream really has (sizes the keyed video)
+      if (api && api.setLive) api.setLive(!!o.on, o.ss); return true; } catch (e) { console.warn('live', e); return false; } };
+    window.seroLiveShowing = () => { try { return !!(api && api.liveShowing && api.liveShowing()); } catch (e) { return false; } };
+  }
+
+  (async () => {
+    if (!webglOk()) { post({ event: 'error', renderer: R, fallback: 'canvas', message: 'no WebGL' }); return; }
+    try {
+      const api = R === 'lifelike' ? await startLifelike() : await startCartoon();
+      bindState(api);
+      bindSpeak(api);
+      bindLive(api);
+      window.SERO_READY = true;
+      post({ event: 'page-ready', renderer: R, speakTTS: typeof api.speakTTS === 'function' });
+    } catch (e) {
+      console.error(e);
+      fail(e && e.message ? e.message : e);
+    }
+  })();
+</script>
+</body>
+</html>

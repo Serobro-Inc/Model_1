@@ -1,0 +1,122 @@
+[
+  {
+    "type": "box_breathing",
+    "title": "Box breathing",
+    "secs": 64,
+    "breath_pattern": {"inhale": 4, "hold": 4, "exhale": 4, "hold_after": 4, "cycles": 4},
+    "steps": [
+      {"t_s": 0, "say": "Let's do box breathing. Sit or stand tall, shoulders soft.", "hud": "Box breathing: 4 rounds"},
+      {"t_s": 4, "say": "Breathe in through your nose for four.", "hud": "In 4"},
+      {"t_s": 8, "say": "Hold gently for four.", "hud": "Hold 4"},
+      {"t_s": 12, "say": "Breathe out slowly for four.", "hud": "Out 4"},
+      {"t_s": 16, "say": "Hold empty for four.", "hud": "Hold 4"},
+      {"t_s": 20, "say": "Again. In for four.", "hud": "In 4"},
+      {"t_s": 32, "say": "You're doing great. Keep the square going.", "hud": "Round 3 of 4"},
+      {"t_s": 48, "say": "Last round. In, hold, out, hold.", "hud": "Last round"},
+      {"t_s": 62, "say": "Nice. Notice how you feel now.", "hud": "Done. How do you feel?"}
+    ]
+  },
+  {
+    "type": "4_7_8",
+    "title": "4-7-8 wind-down breath",
+    "secs": 76,
+    "breath_pattern": {"inhale": 4, "hold": 7, "exhale": 8, "hold_after": 0, "cycles": 4},
+    "steps": [
+      {"t_s": 0, "say": "Let's slow everything down. Rest your tongue behind your top teeth.", "hud": "4-7-8 breathing: 4 rounds"},
+      {"t_s": 4, "say": "Breathe in quietly through your nose for four.", "hud": "In 4"},
+      {"t_s": 8, "say": "Hold for seven.", "hud": "Hold 7"},
+      {"t_s": 15, "say": "Whoosh out through your mouth for eight.", "hud": "Out 8"},
+      {"t_s": 23, "say": "Again, in for four.", "hud": "In 4"},
+      {"t_s": 42, "say": "Lovely. Two more rounds.", "hud": "Round 3 of 4"},
+      {"t_s": 61, "say": "Last one. Let the exhale be long and easy.", "hud": "Last round"},
+      {"t_s": 74, "say": "Well done. If you feel light-headed, just breathe normally.", "hud": "Done. Breathe normally"}
+    ]
+  },
+  {
+    "type": "grounding_54321",
+    "title": "5-4-3-2-1 grounding",
+    "secs": 90,
+    "breath_pattern": null,
+    "steps": [
+      {"t_s": 0, "say": "Let's come back to right here. Take one slow breath.", "hud": "Grounding: 5-4-3-2-1"},
+      {"t_s": 6, "say": "Look around and name five things you can see.", "hud": "5 things you see"},
+      {"t_s": 30, "say": "Now four things you can feel, like your feet or your sleeves.", "hud": "4 things you feel"},
+      {"t_s": 50, "say": "Three things you can hear.", "hud": "3 things you hear"},
+      {"t_s": 66, "say": "Two things you can smell.", "hud": "2 things you smell"},
+      {"t_s": 78, "say": "And one thing you can taste.", "hud": "1 thing you taste"},
+      {"t_s": 86, "say": "You're here, and you did that. Nice work.", "hud": "You're here. Well done"}
+    ]
+  },
+  {
+    "type": "reframe",
+    "title": "Thought reframe",
+    "secs": 120,
+    "breath_pattern": null,
+    "steps": [
+      {"t_s": 0, "say": "Let's look at that thought together. What's the thought, in a few words?", "hud": "1. Name the thought"},
+      {"t_s": 25, "say": "What's the evidence that it's true?", "hud": "2. Evidence for"},
+      {"t_s": 50, "say": "And what's the evidence against it, or what doesn't fit?", "hud": "3. Evidence against"},
+      {"t_s": 75, "say": "What would you tell a friend who had this thought?", "hud": "4. A friend's view"},
+      {"t_s": 95, "say": "Now try a more balanced version of the thought.", "hud": "5. Balanced thought"},
+      {"t_s": 115, "say": "How true does the first thought feel now?", "hud": "Rate it again: 0-10"}
+    ]
+  },
+  {
+    "type": "gratitude",
+    "title": "Three good things",
+    "secs": 90,
+    "breath_pattern": null,
+    "steps": [
+      {"t_s": 0, "say": "Let's find three good things, any size at all.", "hud": "Three good things"},
+      {"t_s": 5, "say": "What's one good thing from today?", "hud": "Good thing 1"},
+      {"t_s": 30, "say": "What's another one? Small counts.", "hud": "Good thing 2"},
+      {"t_s": 55, "say": "And a third one.", "hud": "Good thing 3"},
+      {"t_s": 75, "say": "Pick one. Why did it happen, and did you help it happen?", "hud": "Why did it happen?"},
+      {"t_s": 88, "say": "Thanks for sharing those. Hold on to that feeling.", "hud": "Savour it"}
+    ]
+  },
+  {
+    "type": "walk_break",
+    "title": "Walk break",
+    "secs": 300,
+    "breath_pattern": null,
+    "steps": [
+      {"t_s": 0, "say": "Break time. Stand up and take a short walk with me.", "hud": "5-min walk break"},
+      {"t_s": 20, "say": "Drop your shoulders and let your arms swing.", "hud": "Shoulders down, arms loose"},
+      {"t_s": 90, "say": "Look at something far away for a bit. Your eyes will thank you.", "hud": "Look far away"},
+      {"t_s": 180, "say": "Grab a glass of water if you can.", "hud": "Water?"},
+      {"t_s": 270, "say": "Thirty seconds left. Think of the one next step when you sit down.", "hud": "Plan your next step"},
+      {"t_s": 298, "say": "Welcome back. Fresh brain, let's go.", "hud": "Break done"}
+    ]
+  },
+  {
+    "type": "stretch",
+    "title": "Desk stretch",
+    "secs": 120,
+    "breath_pattern": null,
+    "steps": [
+      {"t_s": 0, "say": "Quick stretch. Move gently, and skip anything that hurts.", "hud": "2-min stretch, gently"},
+      {"t_s": 5, "say": "Slowly tilt your ear toward your right shoulder. Hold.", "hud": "Neck: right side"},
+      {"t_s": 20, "say": "Now the left side.", "hud": "Neck: left side"},
+      {"t_s": 35, "say": "Roll your shoulders back five times.", "hud": "Shoulder rolls x5"},
+      {"t_s": 50, "say": "Lace your fingers and reach up tall.", "hud": "Reach up tall"},
+      {"t_s": 70, "say": "Gently twist to the right, then the left.", "hud": "Gentle twist each side"},
+      {"t_s": 95, "say": "Stand up and stretch your calves, one leg back.", "hud": "Calf stretch"},
+      {"t_s": 115, "say": "Lovely. Your body says thanks.", "hud": "Done"}
+    ]
+  },
+  {
+    "type": "posture",
+    "title": "Posture reset",
+    "secs": 45,
+    "breath_pattern": null,
+    "steps": [
+      {"t_s": 0, "say": "Quick posture reset.", "hud": "Posture reset"},
+      {"t_s": 3, "say": "Feet flat, and sit back into the chair.", "hud": "Feet flat, sit back"},
+      {"t_s": 12, "say": "Imagine a string lifting the top of your head.", "hud": "Tall through the crown"},
+      {"t_s": 22, "say": "Gently tuck your chin and let your shoulders drop.", "hud": "Chin tucked, shoulders down"},
+      {"t_s": 32, "say": "Bring your screen up toward eye level if you can.", "hud": "Screen at eye level"},
+      {"t_s": 42, "say": "Nice. That's the one.", "hud": "Done"}
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Sero Coach API test</title>
+<style>body{font:14px system-ui;background:#111;color:#ddd;margin:20px}textarea,input{width:100%;background:#222;color:#eee;border:1px solid #444}pre{background:#000;padding:8px;white-space:pre-wrap}</style>
+<h3>Sero Coach backend test (no UI)</h3>
+<input id="t" placeholder="say something" value="hey, good morning">
+<label><input type="checkbox" id="p" style="width:auto"> proactive</label>
+<button onclick="go()">POST /api/turn</button> <button onclick="info()">GET /api/info</button> <button onclick="mem()">GET /api/memory</button>
+<pre id="o"></pre>
+<script>
+const o = document.getElementById('o');
+const sensors = {heart:{bpm:72,rmssd_ms:40},fnirs:{load:0.4,stress:0.3,quality:'good'},motion:{state:'still'},
+  gaze:{x:0.5,y:0.5,fix_ms:500,pupil_mm:3.8},ctx:{local_time:new Date().toTimeString().slice(0,5)}};
+async function info(){ o.textContent = JSON.stringify(await (await fetch('/api/info')).json(), null, 1); }
+async function mem(){ o.textContent = JSON.stringify(await (await fetch('/api/memory')).json(), null, 1); }
+async function go(){
+  o.textContent = '';
+  const r = await fetch('/api/turn', {method:'POST', headers:{'content-type':'application/json'},
+    body: JSON.stringify({text: document.getElementById('t').value, proactive: document.getElementById('p').checked,
+      sensors, gaze: sensors.gaze, mascot:{name:'Sero', archetype:'robot'}, session:'apitest'})});
+  const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+  for (;;) { const {value, done} = await rd.read(); if (done) break; buf += dec.decode(value, {stream:true});
+    let i; while ((i = buf.indexOf('\n')) >= 0) { const line = buf.slice(0, i); buf = buf.slice(i + 1);
+      if (line.trim()) o.textContent += JSON.stringify(JSON.parse(line), null, 1) + '\n'; } }
+}
+</script>

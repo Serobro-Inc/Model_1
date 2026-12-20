@@ -1,0 +1,6 @@
+Avatars from github.com/met4citizen/TalkingHead (code MIT):
+- mpfb.glb      : MakeHuman/MPFB, CC0 (public domain) -> free for any use, used as the DEFAULT lifelike mentor body
+- brunette.glb  : Ready Player Me, CC BY-NC 4.0 (non-commercial only)
+- avaturn.glb   : Avaturn, non-commercial use only
+- avatarsdk.glb : AvatarSDK, non-commercial use only
+Non-commercial avatars are for prototyping only; replace with licensed/self-made avatars before any commercial release.

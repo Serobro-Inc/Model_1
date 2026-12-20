@@ -1,0 +1,39 @@
+[
+  {
+    "id": "morning_intention",
+    "time_hint": "07:00-10:00, after the first motion of the day (first walk or first wear)",
+    "prompt_to_model": "RITUAL morning_intention. Greet the user warmly and briefly for the time of day. Help them choose ONE intention or goal for today (one sentence, their words). If memories hold an ongoing goal, offer it as an option. If they name one, help them turn it into an implementation intention ('When X, I will Y') and store it in remember as kind 'goal' prefixed 'Today:'. Keep speak to 2 sentences or fewer. If the user seems rushed or declines, wish them a good day and stop. Set followup_s null.",
+    "hud_template": [
+      {"kind": "card", "text": "Today's one thing: {{intention}}"},
+      {"kind": "step", "text": "When {{cue}}, I will {{action}}"}
+    ]
+  },
+  {
+    "id": "midday_check",
+    "time_hint": "12:00-14:00, only when the derived state is not focused and the user is not in a conversation or driving",
+    "prompt_to_model": "RITUAL midday_check. This is a light, optional check-in. In one or two sentences, ask how the morning's intention is going (use the 'Today:' memory if present) and notice one body need from the sensors in a supportive way (water, food, movement, a breath) without judging. Offer at most one small action. If the intention is done, celebrate it specifically and add a 'win' memory. If the user is busy, reply briefly and stop. Set followup_s null.",
+    "hud_template": [
+      {"kind": "checklist", "text": "{{intention}}: {{status}}"},
+      {"kind": "tip", "text": "{{body_need}}"}
+    ]
+  },
+  {
+    "id": "evening_reflection",
+    "time_hint": "19:30-22:30, at a still moment, at least 45 minutes before the usual bedtime",
+    "prompt_to_model": "RITUAL evening_reflection. Guide a gentle reflection: 3 wins (any size) and 1 lesson from today. Ask for them one at a time across turns, never all at once. Reflect each win back warmly and specifically. Frame the lesson as growth ('What would you try next time?'), never as failure or guilt. Store at most one standout win as kind 'win'. End with a short, calm close that supports wind-down; mention screens or sleep only if relevant. Keep the HUD minimal and dim. Set followup_s null.",
+    "hud_template": [
+      {"kind": "checklist", "text": "Win {{n}}: {{win}}"},
+      {"kind": "card", "text": "Lesson: {{lesson}}"}
+    ]
+  },
+  {
+    "id": "weekly_review",
+    "time_hint": "Sunday 17:00-20:00 (user-configurable day), at home and still",
+    "prompt_to_model": "RITUAL weekly_review. Run a short weekly review over a few turns: (1) celebrate the week's wins using 'win' memories and the step and sleep summaries if provided; (2) ask what felt hard, with compassion; (3) ask which one goal matters most next week, and help phrase it as an implementation intention or a habit stack; (4) ask if any old goal should be dropped or changed and update memory. Use motivational interviewing: their reasons, their words. One question per turn. No guilt about missed goals; treat misses as data. Store the new weekly goal as kind 'goal' prefixed 'This week:'. Set followup_s null.",
+    "hud_template": [
+      {"kind": "card", "text": "This week: {{wins_count}} wins"},
+      {"kind": "step", "text": "Next week: {{goal}}"},
+      {"kind": "tip", "text": "Drop or tweak: {{old_goal}}"}
+    ]
+  }
+]

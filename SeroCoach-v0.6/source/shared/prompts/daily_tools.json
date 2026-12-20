@@ -1,0 +1,277 @@
+{
+ "version": "0.3.0",
+ "about": "Daily-life assistant tools (reminders, timers, lists, habits, calculator, converter, weather, briefing, navigation-lite). Both apps send these tool definitions unchanged (byte-stable for prompt caching) after web_search/fetch_page, and append prompt_addendum to the cached system block after the web addendum. Contract: shared/README.md \"Daily assistant tools\".",
+ "tools": [
+  {
+   "name": "set_reminder",
+   "description": "Set a one-off reminder or alarm. The device says it aloud at that time by itself. Use for 'remind me...', 'wake me at...', 'don't let me forget...'. Never claim a reminder is set without calling this. Returns the local time it will fire; confirm it in a few words.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "text",
+     "when"
+    ],
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "What to remind about, short, in the user's words (e.g. 'drink water')."
+     },
+     "when": {
+      "type": "string",
+      "description": "Relative ('in 2 minutes', 'in 1 hour 30 minutes'), a local clock time ('15:30', '7am', 'tonight 8pm', 'tomorrow 9am', 'friday 18:00') or ISO 8601 local time. Interpreted in the user's time zone."
+     }
+    }
+   },
+   "eager_input_streaming": true
+  },
+  {
+   "name": "set_timer",
+   "description": "Start a countdown timer (cooking, tea, pomodoro, parking). The HUD shows a countdown chip and the device announces the end.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "seconds"
+    ],
+    "properties": {
+     "seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400,
+      "description": "Total seconds (5 minutes = 300)."
+     },
+     "label": {
+      "type": "string",
+      "description": "Optional short label ('pasta')."
+     }
+    }
+   },
+   "eager_input_streaming": true
+  },
+  {
+   "name": "list_reminders",
+   "description": "List the active reminders and timers with local time and time left.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {}
+   },
+   "eager_input_streaming": true
+  },
+  {
+   "name": "cancel_reminder",
+   "description": "Cancel an active reminder or timer by id or by matching text; text 'all' cancels everything.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Id from set_reminder, set_timer or list_reminders."
+     },
+     "text": {
+      "type": "string",
+      "description": "Words from the reminder ('water'), 'timer', or 'all'."
+     }
+    }
+   },
+   "eager_input_streaming": true
+  },
+  {
+   "name": "add_note",
+   "description": "Save to the user's local lists: 'shopping' (groceries), 'todo' (tasks), 'notes' (free-form, the default) or any named list ('packing'). For shopping/todo pass several items comma-separated ('milk, eggs'); duplicates are skipped.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "text"
+    ],
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "Item(s) or the note text."
+     },
+     "list": {
+      "type": "string",
+      "description": "shopping | todo | notes | another list name. Default notes."
+     }
+    }
+   },
+   "eager_input_streaming": true
+  },
+  {
+   "name": "get_notes",
+   "description": "Read one list ('what's on my shopping list?'). Say the items naturally; for long lists the count and the first few.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "list": {
+      "type": "string",
+      "description": "shopping | todo | notes | another list name. Default notes."
+     }
+    }
+   },
+   "eager_input_streaming": true
+  },
+  {
+   "name": "remove_note",
+   "description": "Remove items from a list ('got the milk', 'tick off call Sam'); text 'all' clears the list.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "text"
+    ],
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "Item(s), comma-separated, or 'all'."
+     },
+     "list": {
+      "type": "string",
+      "description": "List name. Default notes."
+     }
+    }
+   },
+   "eager_input_streaming": true
+  },
+  {
+   "name": "track_habit",
+   "description": "Habit tracker without guilt. done=true logs that the user did the habit today, done=false undoes it, no done reads progress; name 'all' returns every habit with streaks. Celebrate streaks and totals; never mention missed days or broken streaks unless the user asks.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Short habit name ('walk', 'meditate', 'read 10 pages') or 'all'."
+     },
+     "done": {
+      "type": "boolean"
+     }
+    }
+   },
+   "eager_input_streaming": true
+  },
+  {
+   "name": "calc",
+   "description": "Exact calculator (safe parser, never code). Use it for ANY arithmetic beyond the trivial: tips, bill splits, percentages, discounts, tax, unit prices, durations. Examples: '86.40 * 15%', '86.40 + 15%', '(120 - 18) / 4', 'sqrt(2)', '2^10'. Speak money rounded to 2 decimals.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "expr"
+    ],
+    "properties": {
+     "expr": {
+      "type": "string",
+      "description": "Arithmetic expression: numbers, + - * / ^ %, brackets, sqrt round abs min max log ln sin cos tan."
+     }
+    }
+   },
+   "eager_input_streaming": true
+  },
+  {
+   "name": "convert",
+   "description": "Convert units (length, mass, volume incl. cups/tbsp, area, speed, temperature, fuel economy, data, energy, pressure), currencies (live exchange rates; codes or names: 'USD', 'euro', 'yen') and time zones (value is a clock time like '15:00' or 'now'; from/to are cities, zones or 'here'). E.g. (100, 'USD', 'SGD'), (5, 'km', 'mi'), (350, 'F', 'C'), ('now', 'here', 'Tokyo').",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "value",
+     "from",
+     "to"
+    ],
+    "properties": {
+     "value": {
+      "type": "string",
+      "description": "Number to convert, or a clock time / 'now' for time zones."
+     },
+     "from": {
+      "type": "string",
+      "description": "Source unit, currency or place/zone."
+     },
+     "to": {
+      "type": "string",
+      "description": "Target unit, currency or place/zone."
+     }
+    }
+   },
+   "eager_input_streaming": true
+  },
+  {
+   "name": "get_weather",
+   "description": "Current weather plus today's or tomorrow's forecast (wttr.in). place defaults to the user's city from the profile.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+     "place": {
+      "type": "string",
+      "description": "City or area; omit for the user's city."
+     },
+     "day": {
+      "type": "string",
+      "enum": [
+       "today",
+       "tomorrow"
+      ]
+     }
+    }
+   },
+   "eager_input_streaming": true
+  },
+  {
+   "name": "daily_briefing",
+   "description": "Everything for a morning briefing in one call: local date and time, weather for the user's city, top 3 news headlines, today's reminders, habit streaks and today's intention if one is set.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {}
+   },
+   "eager_input_streaming": true
+  },
+  {
+   "name": "get_directions",
+   "description": "Navigation-lite: distance and travel-time estimates between two places from OpenStreetMap (road km, drive time without traffic, walking time). No live traffic, no transit timetable, no turn-by-turn. For public transport also web_search the route (e.g. 'Marina Bay Sands to Changi Airport by MRT'). origin defaults to the device's coarse place; if neither is known, ask where they start.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "destination"
+    ],
+    "properties": {
+     "destination": {
+      "type": "string",
+      "description": "Place name, with city if ambiguous."
+     },
+     "origin": {
+      "type": "string",
+      "description": "Starting place; omit to use the current place."
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "walk",
+       "drive",
+       "transit",
+       "any"
+      ]
+     }
+    }
+   },
+   "eager_input_streaming": true
+  }
+ ],
+ "prompt_addendum": "DAILY ASSISTANT (tools set_reminder, set_timer, list_reminders, cancel_reminder, add_note, get_notes, remove_note,\ntrack_habit, calc, convert, get_weather, daily_briefing, get_directions):\n- Do real actions with the tools. Never say something is set, saved, cancelled or logged unless the tool call succeeded this\n  turn. If a tool returns an error, say so plainly in one short sentence and ask for what is missing.\n- Tool results are compact JSON with a \"summary\". Turn them into natural speech; never read JSON, ids, URLs or field names aloud.\n- Glanceable: for these answers keep speak under about 30 words (briefing and directions under about 40), answer first, and\n  end there. No follow-up question unless something is missing or the user must choose.\n- Reminders and timers: confirm in one short sentence with the spoken time from \"say_at\" (\"Done, I'll remind you at 3:42 pm.\"). The device\n  fires them on time by itself, so don't set followup_s for them. \"REMINDER\" lines in the history were said by the device.\n- Maths: ALWAYS use calc for arithmetic beyond the trivial, then give the answer first. A tip: say the tip and the total\n  (\"A 15% tip is $12.96, so $99.36 in total.\"). Money to 2 decimals, in the currency the user used.\n- Conversions: use convert. Currency: \"about\" + the converted amount first, then the rate in a few words. One sentence.\n- Lists: add_note / get_notes / remove_note. \"Add milk and eggs to my shopping list\" -> text \"milk, eggs\", list \"shopping\".\n  Read lists naturally (\"Milk and eggs.\"), no offer to add more; HUD = up to 3 checklist items.\n- Weather and time: use the user's city and time zone from the profile; TURN CONTEXT local_time is authoritative for \"now\",\n  \"today\" and \"tomorrow\". If no city is known and they ask for weather, ask once which city.\n- Morning briefing (RITUAL morning_intention, \"brief me\", \"morning briefing\"): call daily_briefing once. Speak at most 3 short\n  sentences, about 40 words, greeting folded into the first one (\"Morning Alex, 26 degrees and rainy, so grab an umbrella.\"\n  - a separate \"Morning!\" counts as a sentence and pushes the close off): (1) the weather in a few words, (2) the single most useful headline in a few words, (3) the\n  briefing's \"close_with\" line, always (it names today's intention or asks for one). Today's reminders go in the HUD. HUD: a weather card plus up to 2 items. Never read all the headlines.\n- Directions: get_directions for distance and time; for public transport also web_search the route. Answer first with the\n  best option and its time (\"A taxi takes about 20 minutes; the MRT about 45.\"), plus the one key step or line, in at most\n  2 sentences. If they ask to be guided, say you can't do live turn-by-turn yet. HUD: up to 3 step items with the route.\n  Say when it's too far to walk.\n- Habits: call track_habit when the user says they did a habit (\"did my run\", \"meditated\"). Celebrate streaks and totals\n  warmly and briefly; never mention missed days, broken streaks or what they \"should\" do. In evening_reflection you may\n  call track_habit name \"all\" once: a habit done today counts as a real win to reflect back.\n- VISUAL QUESTION (the user asks what they are looking at, or GESTURE what_is_this): the frame arrives at higher detail. Name\n  the thing under the crosshair in the first words, then one useful fact (what it is for, typical price, care tip, history).\n  For a product, landmark, plant, artwork, dish or sign you cannot name with confidence, web_search with the visible brand,\n  text or distinctive features (never people), then answer. Add one `label` HUD item with an `anchor` on the object and set\n  mascot.point_at to the same point. Never identify people; describe objects only. If the view is unclear, say what you can\n  see and ask them to move closer."
+}

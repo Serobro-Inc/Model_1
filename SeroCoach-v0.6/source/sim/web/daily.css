@@ -1,0 +1,30 @@
+/* Sero Coach daily assistant UI (daily.js): countdown chips, live captions, local-context settings. */
+#dlyChips{position:absolute;right:var(--inset,30px);top:calc(var(--inset,30px) + 132px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:9;pointer-events:auto}
+#dlyChips .chip{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--mono,monospace);letter-spacing:.6px;color:#f4f1ea;
+  background:rgba(5,5,6,.55);border:1px solid rgba(140,240,201,.35);border-radius:999px;padding:6px 10px 6px 8px;max-width:260px}
+#dlyChips .chip .ic{width:16px;height:16px;border-radius:50%;flex:none;background:conic-gradient(var(--mint,#8CF0C9) var(--p,0%),rgba(255,255,255,.12) 0)}
+#dlyChips .chip.rem .ic{background:none;border:2px solid var(--accent,#C6A35C);width:12px;height:12px}
+#dlyChips .chip .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dlyChips .chip .tm{color:var(--mint,#8CF0C9);margin-left:auto}
+#dlyChips .chip.soon .tm{color:var(--warn,#F2A73C)}
+#dlyChips .chip button{background:none;border:0;color:#bfb9ab;cursor:pointer;font-size:14px;line-height:1;padding:0 0 0 4px}
+#dlyChips .chip button:hover{color:#fff}
+body.dly-driving #dlyChips{display:none}
+
+#dlyCaps{position:absolute;left:50%;bottom:160px;transform:translateX(-50%);width:min(78vw,1100px);z-index:12;pointer-events:none;
+  display:none;flex-direction:column;align-items:center;gap:6px;text-align:center}
+#dlyCaps.on{display:flex}
+#dlyCaps .ln{font:700 34px/1.25 "Inter",system-ui,sans-serif;color:#fff;text-shadow:0 2px 8px #000,0 0 2px #000;background:rgba(0,0,0,.38);
+  padding:4px 14px;border-radius:10px;max-width:100%}
+#dlyCaps .ln.old{font-size:24px;opacity:.6}
+#dlyCaps .ln.interim{opacity:.75}
+#dlyCaps .tr{font:600 26px/1.25 "Inter",system-ui,sans-serif;color:var(--mint,#8CF0C9);text-shadow:0 2px 8px #000}
+#dlyCaps .note{font:600 10px/1 var(--mono,monospace);letter-spacing:1.4px;text-transform:uppercase;color:#bfb9ab;opacity:.8}
+body.dly-driving #dlyCaps{display:none}
+
+select.dly{flex:1;min-width:0;background:var(--ui2,#16181c);color:var(--uitxt,#e9e6df);border:1px solid #ffffff14;border-radius:8px;padding:8px 8px;
+  font:600 11px/1 var(--mono,monospace)}
+.dlyLocal{margin-top:14px;padding-top:10px;border-top:1px solid #ffffff14}
+.dlyLocal .row2{display:flex;gap:8px;align-items:center;margin:6px 0}
+.dlyLocal input{flex:1;min-width:0}
+.dlyLocal .lists{font:12px/1.5 var(--mono,monospace);color:#bfb9ab;white-space:pre-wrap;margin-top:6px}

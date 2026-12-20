@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Mentor</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font: 13px system-ui, sans-serif; color: #9aa; }
+  #player { position: absolute; inset: 0; }
+  #player video { object-fit: contain !important; }
+  #st { position: absolute; left: 8px; bottom: 8px; z-index: 5; opacity: .7; }
+</style>
+</head>
+<body>
+<div id="player"></div>
+<div id="st">connecting…</div>
+<script type="module">
+// Live mentor (2026-12-05 prototype): the MetaHuman rendered live in Unreal (voice-driven face, mood, look-at) arrives as a
+// Pixel Streaming 2 WebRTC stream. Signalling: Unreal's built-in server on port 80 of the PC (?ss=ws://host:port overrides).
+import { Config, PixelStreaming } from './vendor/ps/frontend.mjs';
+const qs = new URLSearchParams(location.search);
+const ss = qs.get('ss') || ('ws://' + (location.hostname || '127.0.0.1') + ':80');
+const st = document.getElementById('st');
+const config = new Config({ useUrlParams: false, initialSettings: {
+  ss, AutoConnect: true, AutoPlayVideo: true, StartVideoMuted: qs.get('muted') === '1', WaitForStreamer: true,
+  HoveringMouse: false, MatchViewportRes: false, SuppressBrowserKeys: false, KeyboardInput: false, MouseInput: false, TouchInput: false, GamepadInput: false,
+} });
+const ps = new PixelStreaming(config, { videoElementParent: document.getElementById('player') });
+window.SeroLive = ps;
+const say = t => { st.textContent = t; };
+ps.addEventListener('webRtcConnecting', () => say('connecting to the live mentor…'));
+ps.addEventListener('webRtcConnected', () => say('connected'));
+ps.addEventListener('playStream', () => say(''));
+ps.addEventListener('webRtcDisconnected', () => say('disconnected, retrying…'));
+ps.addEventListener('playStreamRejected', () => say('click to start the live mentor'));
+document.addEventListener('click', () => { try { ps.play(); } catch (e) { /* not ready */ } });
+</script>
+</body>
+</html>

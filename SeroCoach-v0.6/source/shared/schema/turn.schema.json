@@ -1,0 +1,550 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://serocoach.local/schema/turn.schema.json",
+  "title": "Sero Coach turn",
+  "description": "The JSON object the coach model returns every turn (DESIGN.md section 5). Output ONLY this object, no markdown. Required: speak, hud, coach, mascot. exercise, remember, followup_s, safety are optional and default to null / []; the model is told to always emit all eight keys. readout is an extra optional key (default null). sources is an extra optional key (default []): up to 3 web pages the reply used (v0.2, DESIGN 10.1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "speak",
+    "hud",
+    "coach",
+    "mascot"
+  ],
+  "properties": {
+    "speak": {
+      "type": "string",
+      "description": "Short spoken reply, 1-3 friendly sentences. Empty string = stay silent (typical for PROACTIVE checks).",
+      "maxLength": 400
+    },
+    "hud": {
+      "type": "array",
+      "description": "At most 3 HUD items, each at most 8 words.",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "text"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "card",
+              "tip",
+              "step",
+              "breath",
+              "checklist",
+              "label"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "anchor": {
+            "$ref": "#/$defs/point"
+          }
+        }
+      }
+    },
+    "coach": {
+      "type": "string",
+      "description": "Who is talking. 'main' (the user's forged mentor), a site mentor id (tier 'mentor' in coaches.json: nova, kade, hale, sage, vessa) or a specialist id. Switching triggers the pop-in animation.",
+      "enum": [
+        "main",
+        "nova",
+        "kade",
+        "hale",
+        "sage",
+        "vessa",
+        "health",
+        "nutrition",
+        "sleep",
+        "mind",
+        "social",
+        "career",
+        "learning",
+        "money",
+        "spirit",
+        "focus",
+        "confidence",
+        "safety"
+      ]
+    },
+    "mascot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "emotion",
+        "gesture"
+      ],
+      "properties": {
+        "emotion": {
+          "type": "string",
+          "enum": [
+            "happy",
+            "calm",
+            "concerned",
+            "excited",
+            "thinking",
+            "proud",
+            "playful",
+            "shy",
+            "loving"
+          ]
+        },
+        "gesture": {
+          "type": "string",
+          "enum": [
+            "wave",
+            "point",
+            "thumbs",
+            "nod",
+            "breathe",
+            "cheer",
+            "none"
+          ]
+        },
+        "point_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "motion": {
+          "type": "string",
+          "description": "Partner mode only (opt-in, 18+): a romantic body-language clip for the partner mentor.",
+          "enum": [
+            "dance_salsa",
+            "dance_waltz",
+            "dance_disco",
+            "dance_hiphop",
+            "wave_hello",
+            "wave_bye",
+            "bow",
+            "laugh",
+            "selfie",
+            "take_photo"
+          ]
+        }
+      }
+    },
+    "exercise": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "secs"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "box_breathing",
+                "4_7_8",
+                "grounding_54321",
+                "reframe",
+                "gratitude",
+                "walk_break",
+                "stretch",
+                "posture"
+              ]
+            },
+            "secs": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 1800
+            }
+          }
+        }
+      ]
+    },
+    "remember": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "text"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "goal",
+              "preference",
+              "fact",
+              "win",
+              "avoid"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        }
+      }
+    },
+    "followup_s": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 86400
+        }
+      ]
+    },
+    "safety": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "level",
+            "reason"
+          ],
+          "properties": {
+            "level": {
+              "type": "string",
+              "enum": [
+                "info",
+                "caution",
+                "urgent"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        }
+      ]
+    },
+    "readout": {
+      "description": "Optional HUD state readout line shown under the mentor, lowercase, ' · ' separated, e.g. 'reading · focus rising · load climbing · state dialed-in'. About the USER's state only, worded as a reading, never a diagnosis. null or omitted = no readout.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      ]
+    },
+    "sources": {
+      "description": "Optional citations for facts found with web_search / fetch_page (DESIGN 10.1): at most 3 pages the reply actually used, shown as a small HUD 'source' chip. Only URLs that appeared in this turn's tool results. Empty or omitted when nothing was searched.",
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "visual": {
+      "description": "Optional explainer animation (v0.6): a small scene of everyday objects drawn and animated beside the mentor while the answer is spoken; step i plays during sentence i. Data only: the device (web/visual.js) validates and clamps every field. null or omitted for most turns. Rules: shared/prompts via sim/visual_spec.py PROMPT.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "objects": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "obj"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "obj": {
+                "type": "string",
+                "description": "any everyday noun (65 hand-drawn objects, ~2,900 named pictures)"
+              },
+              "label": {
+                "type": "string"
+              },
+              "means": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "state": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "open": {
+                    "type": "boolean"
+                  },
+                  "bad": {
+                    "type": "boolean"
+                  },
+                  "locked": {
+                    "type": "boolean"
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "level": {
+                    "type": "number"
+                  },
+                  "hour": {
+                    "type": "number"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 12
+                  },
+                  "state": {
+                    "enum": [
+                      "red",
+                      "amber",
+                      "green",
+                      "redamber"
+                    ]
+                  },
+                  "color": {
+                    "type": "string"
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "hide": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "style": {
+                "enum": [
+                  "flow",
+                  "plain",
+                  "broken"
+                ]
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "charts": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "bars",
+                  "pie",
+                  "numberline",
+                  "equation",
+                  "text"
+                ]
+              }
+            }
+          }
+        },
+        "steps": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "properties": {
+              "focus": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "show": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "hide": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "set": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "open": {
+                      "type": "boolean"
+                    },
+                    "bad": {
+                      "type": "boolean"
+                    },
+                    "locked": {
+                      "type": "boolean"
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "level": {
+                      "type": "number"
+                    },
+                    "hour": {
+                      "type": "number"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 12
+                    },
+                    "state": {
+                      "enum": [
+                        "red",
+                        "amber",
+                        "green",
+                        "redamber"
+                      ]
+                    },
+                    "color": {
+                      "type": "string"
+                    },
+                    "x": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "hide": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "description": "Camera-frame fraction (0..1). The HUD maps it to display coordinates via calibration.",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

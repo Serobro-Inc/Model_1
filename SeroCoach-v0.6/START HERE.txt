@@ -1,0 +1,137 @@
+SERO COACH v0.6: your AI life mentor that walks beside you (smartglasses, built against serobro.com)
+=================================================================================================
+
+NEW (2026-11-18): HYPERREALISTIC METAHUMAN MENTORS (SEROBRO spec rev 4)
+  - All five mentors are now Epic MetaHuman characters built in Unreal Engine 5.8, dressed to the spec's wardrobe sheets:
+      NOVA   strength coach   golden bun, sage tee + teal shorts, rebuilt training shoes (laces, gum sole)
+      KADE   strategist       56, topknot + pointed grey beard, olive-grey cross-front robe, brass trim, belt, ankle boots
+      HALE   foreman          38, chestnut low ponytail, grey technical jacket, yellow headband, grey utility shoes
+      SAGE   scholar          64, silver side-swept hair + full beard, round brass spectacles, ivory shirt + slate waistcoat
+      VESSA  anchor           72, bald, long grey beard, ankle-length charcoal robe, sash, sternum light
+    Spec rev 4 genders: NOVA and HALE are women; KADE, SAGE and VESSA are men (voices changed to match).
+  - Each mentor has a pre-rendered clip library (idle, happy, talk loop + 10 lip-synced phrases in the mentor's own voice),
+    rendered with Unreal's full renderer (strand hair) and played in the app exactly where the 3D mentor stands.
+    On the glasses the clips play as H.264 video (hardware decoded; black is see-through on the waveguide).
+  - The INMO Air3 APK packages the MetaHuman mentors and their clips (apk\SeroCoach-v0.6-INMO-Air3.apk).
+
+NEW IN v0.6: EXPLAINER ANIMATIONS WITH EVERYDAY OBJECTS
+  - When a picture helps (how something works, a process, cause and effect, money over time, the body, fractions and sums),
+    the coach shows a small animated scene beside the mentor while it speaks: real everyday objects (65 hand-drawn animated ones
+    - kettle, fridge, car, phone, piggy bank, traffic light, house, plug, washer... - plus about 2,900 named pictures: brain,
+    lungs, vaccine, pizza, sun, ice cube, shield...), arrows with moving dots for flows, and simple charts (bars, fraction pies,
+    number line, step-by-step equations). Each spoken sentence moves the scene one step: things switch on, move, light up, or
+    turn red when they are the problem. Analogies show under the objects ("crankshaft = bike pedals", "leaf = kitchen").
+  - It skips pictures for quick facts, feelings and while driving. Works in the PC app and on the glasses (same engine).
+  - Object drawings come from your own DeltaV Mentor v6.1 (everyday object library), without any DeltaV content.
+
+NEW IN v0.5: FREE, UNLIMITED AI ON THE GLASSES (no internet, no key, no cost)
+  - The glasses run a free AI model themselves (Google LiteRT-LM). Best for the INMO Air3 (8 GB RAM): Gemma 3n E2B
+    (gemma-3n-E2B-it-int4.litertlm, 3.7 GB): fuller, warmer answers. Lighter and quicker: Qwen 2.5 1.5B (1.6 GB).
+    Sero picks the biggest model that fits in memory.
+  - Install: plug the glasses in by USB (USB debugging on) and double-click "Install on Glasses (free offline AI).bat".
+    It installs the app and copies BOTH models from the models folder in this package (Gemma 3n E2B + Qwen 2.5 1.5B).
+  - Gemma answers first; if it declines a question ("I can't help with that"), the same question goes to Qwen automatically.
+    Real emergencies never depend on a model: the Safety coach answers those on the device first.
+    Or in the app: Settings > Brain > "Import on-device model".
+  - Settings > Brain:
+      Auto (default)        Claude when a key is set and online; the free model when offline or Claude fails. Always answers.
+      Free on-device only   always the free model: unlimited questions, works with no internet.
+  - Your books still work with the free model (the matching passages go into its prompt).
+  - Measured on this PC's CPU (model loaded once): Gemma 3n E2B first words in about 3 s, full answer 12-17 s;
+    Qwen 2.5 1.5B first words about 2.5 s, full answer 4-10 s. The glasses speak sentence by sentence as it writes.
+  - Honest: much simpler than Claude; good for facts, how-to and short help, weaker on complex reasoning.
+    Not yet run on a real Air3 (no device here): speed, heat and battery need a first check on the glasses.
+
+NEW IN v0.4
+  - Quick, real answers: replies in about 5-10 s (about 15-25 s when it searches the web), short and to the point.
+    "Settings > Answers & reference books > Answer speed" (Quick / Balanced / Thorough).
+  - Your own books: add PDFs (e.g. the DSM-5 Desk Reference) and the coach answers from them in plain words, citing the printed page
+    as a small HUD tip. Add one by dragging a PDF onto "Add a Book.bat", or in Settings > Answers & reference books.
+    Books are read on this PC only; just the few matching lines go to the AI for a question. It explains, it never diagnoses.
+  - Offline demo mode is now obvious: a red banner, and it says so instead of giving vague canned "coaching" replies
+    (those were the generic, repeating answers in v0.3 when no AI key was found).
+  - Voice always matches the mentor: every coach has a gender that follows the 3D body; Sero (the default) now speaks with a woman's
+    voice (Ava); men (KADE, HALE, Kofi, Mateo, Hiro, Elias, Sentinel) use a male body and a male voice.
+  - Smoother close-up: no zoom in/out between sentences, no head turning into profile, no arms swinging into the lens.
+  - Better mouth: lips close on P/B/M, the jaw opens on vowels, smooth transitions, darker matte teeth/tongue; natural brown irises.
+  - HALE: hi-vis work shirt and hard hat; NOVA's proportions toned down.
+  - Eye tracking: twice as accurate (about 30 px mean error vs 59 px), 13-point calibration with a real accuracy check,
+    "Re-centre" for drift, steady gaze during blinks.
+  - DOUBLE BLINK = CLICK: blink twice quickly to click whatever you are looking at (inside the app). A dotted ring shows where you look,
+    it turns gold after the first blink, and pulses on the click. Eyes panel: "Double-blink to click" on/off + sensitivity.
+
+NEW IN v0.3
+  - Mentors redesigned with signature looks that show their strengths (Cartoon-hero style by default):
+    NOVA = tall powerful athlete, KADE = sharp tall strategist in a suit, HALE = stocky foreman in hi-vis + hard hat,
+    SAGE = scholar with glasses + book, VESSA = calm mystic in a flowing robe. All original characters.
+  - More realistic rendering: open eyes with real eye contact + natural blinking, better skin, softer hair, lighting taken from your camera,
+    a face close-up while the mentor talks to you.
+  - Settings > Lifelike mentors: Realism (Auto/Max/Balanced/Battery - Auto picks Battery on the INMO Air3),
+    Mentor style (Cartoon hero / Heroic / Classic), Glamour styling for the women mentors (on/off).
+  - Faster voice: the mentor starts speaking about 8 s after you ask (about 14 s when it searches the web).
+
+QUICK START ON A WINDOWS PC (2 minutes)
+  1. Install Python 3.10+ (python.org) and Google Chrome if you don't have them.
+  2. Set your AI key once, as a Windows user environment variable:
+       ANTHROPIC_API_KEY = your key      (ANTHROPIC_BASE_URL too, only if you use a gateway)
+     Without a key it still opens, in OFFLINE demo mode with a simulated coach.
+  3. Double-click  "Start Sero Coach.bat"   -> the glasses view opens in a Chrome window.
+     The first start installs 5 small Python packages for you (pillow, truststore, edge-tts, numpy, pymupdf).
+  4. Optional: drag a PDF book onto "Add a Book.bat" so the coach can answer from it.
+
+USING IT
+  - Type or press the mic and ask ANYTHING: facts, weather, news, maths, recipes, translations, how-to,
+    "remind me in 20 minutes...", "add milk to my shopping list", "what am I looking at?", or how you feel.
+    It answers first and briefly, searches the web when needed (it shows a SOURCE chip), and speaks with a
+    natural neural voice through a lifelike 3D mentor beside you with lip-sync.
+  - Bottom bar: Mic | text | Send | CC (live captions + translation) | Eye (webcam eye tracking) | Look (Lifelike/Cartoon) | More.
+  - More: Walk, Waveguide view, Voice, Sensors (heart, fNIRS replay of REAL brain recordings, motion),
+    Companion designer, Forge (build your mentor: NOVA, KADE, HALE, SAGE, VESSA or your own), Inner Gym, Memory, Settings.
+  - Keys: mouse = gaze (Shift freezes), arrows / Q E = turn your head, W = walk, Enter = talk, M = menu, P = perception overlay.
+  - Eye tracking: the Eye button > follow the dots (13). Then your eyes, not the mouse, choose what you look at, and a quick
+    double blink clicks. "Re-centre" in the Eyes panel fixes drift after you move.
+
+INMO AIR3 GLASSES
+  - The APKs are in apk\:  SeroCoach-v0.6-INMO-Air3.apk (for the glasses) and SeroCoach-v0.6-Phone.apk.
+  - Full guide: source\android\INMO_AIR3.md (developer mode, install, first-run alignment, touchpad controls, heat/battery).
+  - Short version: glasses Settings > About > tap Build number 7x > Developer options > USB debugging ON, plug in USB, then
+      powershell -File source\android\scripts\install_air3.ps1 -UseUsbHub
+    and double-click "Start Sero Hub for Glasses.bat" on the PC. Over USB the glasses use the PC for the AI, web search and the
+    natural voice. (Wi-Fi hub: the hub window prints a URL + private pairing token to enter in the glasses' Settings.)
+  - Or "Direct" mode: put the API key in the glasses' Settings; they then search the web and run reminders/notes/maths themselves.
+    To use your books in Direct mode too: powershell -File source\android\scripts\push_library.ps1 (Hub mode uses the PC's books).
+  - Touchpad: tap = talk, hold = push-to-talk, double-tap = "what am I looking at?", swipe = next/prev card, swipe up = dismiss,
+    swipe down = menu, back = close.
+
+WHAT IS IN THIS FOLDER
+  Start Sero Coach.bat            desktop simulator (glasses view)
+  Start Sero Hub for Glasses.bat  PC hub for the INMO Air3 / phone app
+  Add a Book.bat                  add a PDF to the coach's reference library (drag the PDF onto it)
+  Install on Glasses (free offline AI).bat   install the app + both free AI models on the INMO Air3 over USB
+  models\                         the free on-device AI models (Gemma 3n E2B 3.7 GB, Qwen 2.5 1.5B 1.6 GB) - personal copies
+  source\sim\data\knowledge\     your imported reference book (DSM-5 Desk Reference) - personal copy, do not share
+  apk\                            Android apps (INMO Air3 + phone)
+  source\                         the whole project (git repo): DESIGN.md, shared\ (coach brain), sim\ (PC app), android\
+  deps\                           everything offline: JDK 17, Android SDK, Gradle, three.js, TalkingHead, avatars,
+                                  MediaPipe vision models, real fNIRS datasets
+
+TESTED (v0.4 release)
+  python sim\tests\test_api.py --no-live 31/31 . test_daily --no-live 11/11 . test_knowledge 8/8 . test_fnirs 32/32 . test_lan 7/7
+  uitest_hud 48/48 . uitest_lifelike 48/49 (close-up eyes sit slightly low while the mentor is still easing in)
+  uitest_eyetrack 30/33: the 3 failures need a real GPU (the test browser's software renderer runs the face tracker at 1-5 fps;
+    v0.3 fails the same checks there); double-blink timing logic passes, the live blink-click cases are skipped below 4 fps
+  Android unit tests 180/180 (air3 flavor, incl. on-device brain prompt/model-pick tests). Live: everyday + DSM-5 questions answered in about 5-10 s.
+
+HONEST LIMITS
+  - Not yet run on a real INMO Air3: touchpad codes, camera/display alignment, avatar fps and heat need a first on-device check
+    (an input-probe screen and logcat scripts are included for that).
+  - The Air3 has no eye tracker, fNIRS or heart-rate sensor: on the glasses "gaze" = the centre of view (head aim); real eye tracking,
+    fNIRS and heart rate come from external Bluetooth devices, or the simulator's webcam tracking and real-data replay.
+  - fNIRS mental-load estimation from the real Tufts data is weak (57-61% vs 50% chance): treated as a hint, never a fact.
+  - 3 of the 4 realistic avatars are licensed for NON-commercial use only (deps\avatars\LICENSES.txt). The default (mpfb) is CC0.
+  - Looks are game-quality, not film-quality: true photoreal needs an NVIDIA RTX PC streaming to the glasses or a paid cloud avatar service.
+  - DuckDuckGo currently blocks automated search; Bing is used automatically.
+  - Double-blink click works inside the Sero window only (not other Windows apps). Eye tracking needs good, even light on your face.
+  - Books: text PDFs only (scanned image PDFs need OCR first). Your imported books stay in source\sim\data\knowledge on this PC.
+  - It is a coach, not a doctor or therapist. The Safety coach can't be turned off. Reading other people's expressions/voice tone is
+    OFF by default, opt-in, never stored, never identifies anyone, and switches off at work/school.

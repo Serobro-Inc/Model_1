@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug-build-only components: the Air3 input probe and the adb provisioning entry point. Neither exists in release builds. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".debug.InputProbeActivity"
+            android:exported="true"
+            android:label="Sero input probe"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@style/Theme.SeroCoach.Hud" />
+        <activity
+            android:name=".debug.ProvisionActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+</manifest>

@@ -1,0 +1,24 @@
+# simulator runtime data (memory, profile, baselines, settings) - personal, never commit
+sim/data/
+__pycache__/
+*.pyc
+*.part
+# android build dirs
+android/.gradle/
+android/build/
+android/app/build/
+android/*/build/
+android/.idea/
+android/local.properties
+android/captures/
+android/.cxx/
+android/app/.cxx/
+*.apk
+*.aab
+
+# test runtime data
+sim/tests/_uitest_data/
+sim/tests/_*_data/
+
+sim/tests/_lan_data/
+sim/tests/_qa_data/

@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Lip-sync test</title>
+<body style="background:#111;color:#ddd;font:14px system-ui"><div id="st" style="position:relative;width:540px;height:960px"></div>
+<script type="module">
+// tests/uitest_lipsync.py: the film-clip lip-sync (lifelike/cinema.js) without the 3D scene, so the page's timers run on time
+import { Cinema } from './lifelike/cinema.js';
+const stage = { el: document.getElementById('st'), opts: { avatarBase: './deps/avatars/' } };
+window.cin = new Cinema(stage, true);
+window.ready = cin.setAvatar(new URLSearchParams(location.search).get('av') || 'mh_vessa', './deps/avatars/');
+</script>

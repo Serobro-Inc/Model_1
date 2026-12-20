@@ -1,0 +1,8 @@
+Test photos from Wikimedia Commons (downscaled 960 px thumbnails), used only for local automated tests.
+cup.jpg       "Cup saucer and coffee art (Unsplash).jpg"                                  CC0
+thumbs_a.jpg  "Man in white suit, thumbs up, looking at viewer.jpg"                       CC BY-SA 4.0
+thumbs_c.jpg  "Young Man Gives Thumbs-Up - Otaru - Hokkaido - Japan (47984517031).jpg"   CC BY-SA 2.0 (Adam Jones)
+car.jpg       "Red car parked in front of Wupaochun Bakery Taichung on 29 January 2021.jpg" CC BY-SA 4.0
+Source pages: https://commons.wikimedia.org/wiki/File:<name>
+face_conrad.jpg "Charles Conrad (S64-31465).jpg" - NASA astronaut portrait, Public domain (NASA)
+              https://commons.wikimedia.org/wiki/File:Charles_Conrad_(S64-31465).jpg  (used by uitest_eyetrack.py: eyes warped left/right/closed into a fake webcam .y4m)

@@ -1,0 +1,559 @@
+{
+ "walk": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_walk_normal_001.bvh",
+  "note": "walk_normal_001"
+ },
+ "walk_back": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_walk-back_normal_001.bvh",
+  "note": "walk-back_normal_001",
+  "cycles": 6
+ },
+ "jog": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_run_normal_001.bvh",
+  "note": "run_normal_001",
+  "cycles": 8
+ },
+ "run": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_dash_normal_001.bvh",
+  "note": "dash_normal_001",
+  "cycles": 10
+ },
+ "sad": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_walk_sad_001.bvh",
+  "note": "walk_sad_001"
+ },
+ "bow": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_bow_normal_001.bvh",
+  "note": "bow_normal_001"
+ },
+ "wave_bye": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_byebye_normal_001.bvh",
+  "note": "byebye_normal_001"
+ },
+ "wave_hello": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-2/data/dataset-2_wave-right-hand_normal_001.bvh",
+  "note": "wave-right-hand_normal_001"
+ },
+ "cheer": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-2/data/dataset-2_raise-up-both-hands_active_001.bvh",
+  "note": "raise-up-both-hands_active_001"
+ },
+ "point": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_guide_normal_001.bvh",
+  "note": "guide_normal_001"
+ },
+ "boxing": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_punch_normal_001.bvh",
+  "note": "punch_normal_001"
+ },
+ "kick_karate": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_kick_normal_001.bvh",
+  "note": "kick_normal_001"
+ },
+ "fencing": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_slash_normal_001.bvh",
+  "note": "slash_normal_001"
+ },
+ "dance_hiphop": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_dance-short_normal_001.bvh",
+  "note": "dance-short_normal_001",
+  "start": 6,
+  "len": 12
+ },
+ "dance_disco": {
+  "src": "bandai",
+  "file": "Bandai-Namco-Research-Motiondataset-1/data/dataset-1_dance-long_normal_001.bvh",
+  "note": "dance-long_normal_001",
+  "start": 30,
+  "len": 12
+ },
+ "walk_slow": {
+  "src": "cmu",
+  "file": "132_45.bvh",
+  "note": "walk slow"
+ },
+ "sidestep": {
+  "src": "cmu",
+  "file": "83_66.bvh",
+  "note": "short sidestep"
+ },
+ "turn_around": {
+  "src": "cmu",
+  "file": "36_02.bvh",
+  "note": "walk forward, turn around, walk back"
+ },
+ "sit_down": {
+  "src": "cmu",
+  "file": "113_15.bvh",
+  "note": "sit in chair and get up",
+  "len": 5
+ },
+ "stand_up": {
+  "src": "cmu",
+  "file": "111_09.bvh",
+  "note": "get up from chair"
+ },
+ "sit_idle": {
+  "src": "cmu",
+  "file": "114_05.bvh",
+  "note": "sitting in chair"
+ },
+ "lie_down": {
+  "src": "cmu",
+  "file": "111_12.bvh",
+  "note": "lay down"
+ },
+ "get_up": {
+  "src": "cmu",
+  "file": "140_08.bvh",
+  "note": "get up from ground laying on back"
+ },
+ "pick_up": {
+  "src": "cmu",
+  "file": "115_08.bvh",
+  "note": "picking box up, bending knees"
+ },
+ "put_down": {
+  "src": "cmu",
+  "file": "69_70.bvh",
+  "note": "squat, pick up object, set down"
+ },
+ "carry_box": {
+  "src": "cmu",
+  "file": "79_25.bvh",
+  "note": "moving heavy box"
+ },
+ "drink": {
+  "src": "cmu",
+  "file": "80_40.bvh",
+  "note": "drinking from bottle"
+ },
+ "eat": {
+  "src": "cmu",
+  "file": "80_24.bvh",
+  "note": "eating"
+ },
+ "phone_call": {
+  "src": "cmu",
+  "file": "80_25.bvh",
+  "note": "answering a phone"
+ },
+ "stretch_arms": {
+  "src": "cmu",
+  "file": "86_04.bvh",
+  "note": "overhead stretch, one rep (141_13 crossed the legs / feet behind the hips)",
+  "start": 12.9,
+  "len": 5.3
+ },
+ "yawn": {
+  "src": "cmu",
+  "file": "143_30.bvh",
+  "note": "stretch and yawn"
+ },
+ "shrug": {
+  "src": "cmu",
+  "file": "113_16.bvh",
+  "note": "shrug"
+ },
+ "look_around": {
+  "src": "cmu",
+  "file": "77_05.bvh",
+  "note": "look around with flashlight"
+ },
+ "stairs_up": {
+  "src": "cmu",
+  "file": "143_17.bvh",
+  "note": "walk up stairs and over"
+ },
+ "stairs_down": {
+  "src": "cmu",
+  "file": "113_19.bvh",
+  "note": "walking up and down stairs"
+ },
+ "climb_ladder": {
+  "src": "cmu",
+  "file": "143_37.bvh",
+  "note": "climb up and down ladder"
+ },
+ "push_cart": {
+  "src": "cmu",
+  "file": "81_06.bvh",
+  "note": "push heavy box",
+  "start": 1.5,
+  "len": 9
+ },
+ "pull_rope": {
+  "src": "cmu",
+  "file": "81_07.bvh",
+  "note": "pull heavy object"
+ },
+ "celebrate": {
+  "src": "cmu",
+  "file": "142_09.bvh",
+  "note": "joy"
+ },
+ "laugh": {
+  "src": "cmu",
+  "file": "79_70.bvh",
+  "note": "laughing"
+ },
+ "angry_stomp": {
+  "src": "cmu",
+  "file": "79_74.bvh",
+  "note": "upset"
+ },
+ "tiptoe": {
+  "src": "cmu",
+  "file": "143_41.bvh",
+  "note": "sneak"
+ },
+ "march": {
+  "src": "cmu",
+  "file": "142_11.bvh",
+  "note": "marching"
+ },
+ "skip": {
+  "src": "cmu",
+  "file": "56_07.bvh",
+  "note": "vignettes incl. skip"
+ },
+ "limp": {
+  "src": "cmu",
+  "file": "91_16.bvh",
+  "note": "limp"
+ },
+ "crawl": {
+  "src": "cmu",
+  "file": "111_03.bvh",
+  "note": "crawling"
+ },
+ "kneel": {
+  "src": "cmu",
+  "file": "23_03.bvh",
+  "note": "B kneels, comforts A"
+ },
+ "balance": {
+  "src": "cmu",
+  "file": "49_18.bvh",
+  "note": "balance on one leg, outstretched arms"
+ },
+ "jump_in_place": {
+  "src": "cmu",
+  "file": "49_02.bvh",
+  "note": "jump up and down, hop on one foot"
+ },
+ "jump_forward": {
+  "src": "cmu",
+  "file": "16_10.bvh",
+  "note": "forward jump"
+ },
+ "hop_one_leg": {
+  "src": "cmu",
+  "file": "132_24.bvh",
+  "note": "hop on left foot"
+ },
+ "jumping_jacks": {
+  "src": "cmu",
+  "file": "14_06.bvh",
+  "note": "jumping jacks",
+  "start": 0.0,
+  "len": 3.9,
+  "cycles": 2
+ },
+ "squats": {
+  "src": "cmu",
+  "file": "86_02.bvh",
+  "note": "bodyweight squats (14_06 squats knees-out ~1 m apart: replaced)",
+  "start": 9.0,
+  "len": 4.5
+ },
+ "lunges": {
+  "src": "cmu",
+  "file": "144_17.bvh",
+  "note": "lunges"
+ },
+ "stretch_legs": {
+  "src": "cmu",
+  "file": "42_01.bvh",
+  "note": "stretch - rotate head, shoulders, arms, legs"
+ },
+ "tai_chi": {
+  "src": "cmu",
+  "file": "12_04.bvh",
+  "note": "tai chi"
+ },
+ "bicep_curl": {
+  "src": "cmu",
+  "file": "79_93.bvh",
+  "note": "weight lifting"
+ },
+ "deadlift": {
+  "src": "cmu",
+  "file": "115_06.bvh",
+  "note": "picking box up, bending knees"
+ },
+ "handstand": {
+  "src": "cmu",
+  "file": "85_05.bvh",
+  "note": "handstand kicks"
+ },
+ "cartwheel": {
+  "src": "cmu",
+  "file": "90_02.bvh",
+  "note": "cartwheel"
+ },
+ "throw_ball": {
+  "src": "cmu",
+  "file": "113_24.bvh",
+  "note": "throw"
+ },
+ "catch_ball": {
+  "src": "cmu",
+  "file": "141_10.bvh",
+  "note": "toss and catch"
+ },
+ "dribble": {
+  "src": "cmu",
+  "file": "06_15.bvh",
+  "note": "basketball - dribble, shoot"
+ },
+ "shoot_basket": {
+  "src": "cmu",
+  "file": "124_05.bvh",
+  "note": "basketball jump shot"
+ },
+ "kick_ball": {
+  "src": "cmu",
+  "file": "10_01.bvh",
+  "note": "soccer - kick ball"
+ },
+ "golf_swing": {
+  "src": "cmu",
+  "file": "64_01.bvh",
+  "note": "golf swing"
+ },
+ "baseball_swing": {
+  "src": "cmu",
+  "file": "124_07.bvh",
+  "note": "baseball swing"
+ },
+ "archery": {
+  "src": "cmu",
+  "file": "79_86.bvh",
+  "note": "shooting bow and arrow"
+ },
+ "swim": {
+  "src": "cmu",
+  "file": "80_72.bvh",
+  "note": "swimming"
+ },
+ "row_boat": {
+  "src": "cmu",
+  "file": "79_95.bvh",
+  "note": "rowing"
+ },
+ "fishing": {
+  "src": "cmu",
+  "file": "79_34.bvh",
+  "note": "fishing"
+ },
+ "dance_salsa": {
+  "src": "cmu",
+  "file": "61_10.bvh",
+  "note": "salsa dance"
+ },
+ "dance_ballet": {
+  "src": "cmu",
+  "file": "05_02.bvh",
+  "note": "dance - expressive arms, pirouette"
+ },
+ "dance_robot": {
+  "src": "cmu",
+  "file": "120_21.bvh",
+  "note": "robot"
+ },
+ "sweep": {
+  "src": "cmu",
+  "file": "79_55.bvh",
+  "note": "sweeping"
+ },
+ "mop": {
+  "src": "cmu",
+  "file": "14_13.bvh",
+  "note": "mop floor"
+ },
+ "wash_dishes": {
+  "src": "cmu",
+  "file": "79_90.bvh",
+  "note": "washing"
+ },
+ "cook_stir": {
+  "src": "cmu",
+  "file": "80_17.bvh",
+  "note": "mixing batter"
+ },
+ "chop": {
+  "src": "cmu",
+  "file": "80_02.bvh",
+  "note": "chopping onions"
+ },
+ "type_keyboard": {
+  "src": "cmu",
+  "file": "79_85.bvh",
+  "note": "typing on a laptop"
+ },
+ "write_board": {
+  "src": "cmu",
+  "file": "80_14.bvh",
+  "note": "writing on a chalkboard"
+ },
+ "take_photo": {
+  "src": "cmu",
+  "file": "79_78.bvh",
+  "note": "taking a movie"
+ },
+ "play_drums": {
+  "src": "cmu",
+  "file": "80_13.bvh",
+  "note": "playing drums"
+ },
+ "play_violin": {
+  "src": "cmu",
+  "file": "80_36.bvh",
+  "note": "playing violin"
+ },
+ "garden_dig": {
+  "src": "cmu",
+  "file": "80_05.bvh",
+  "note": "digging"
+ },
+ "paint_wall": {
+  "src": "cmu",
+  "file": "79_43.bvh",
+  "note": "painting"
+ },
+ "flex": {
+  "src": "cmu",
+  "file": "79_94.bvh",
+  "note": "flexing"
+ },
+ "thinker_pose": {
+  "src": "cmu",
+  "file": "13_04.bvh",
+  "note": "sit on stepstool, chin in hand"
+ },
+ "karate_stance": {
+  "src": "cmu",
+  "file": "135_01.bvh",
+  "note": "karate kata Bassai"
+ },
+ "skateboard": {
+  "src": "cmu",
+  "file": "134_06.bvh",
+  "note": "skateboard push and ride",
+  "cycles": 4
+ },
+ "cross_arms": {
+  "src": "100style",
+  "file": "ArmsFolded_ID.bvh",
+  "note": "standing with arms folded",
+  "start": 6,
+  "len": 12
+ },
+ "hands_hips": {
+  "src": "100style",
+  "file": "Akimbo_ID.bvh",
+  "note": "standing with hands on hips",
+  "start": 6,
+  "len": 14
+ },
+ "hero_pose": {
+  "src": "100style",
+  "file": "Akimbo_ID.bvh",
+  "note": "standing proud, fists on hips",
+  "start": 9,
+  "len": 12
+ },
+ "victory_pose": {
+  "src": "100style",
+  "file": "ArmsAboveHead_ID.bvh",
+  "note": "arms raised above the head",
+  "start": 9,
+  "len": 12
+ },
+ "talk_explain": {
+  "src": "zeggs",
+  "file": "065_Speech_0_x_1_0.bvh",
+  "note": "giving a speech, explaining with the hands",
+  "start": 30,
+  "len": 15
+ },
+ "talk_agree": {
+  "src": "zeggs",
+  "file": "030_Agreement_0_x_1_0.bvh",
+  "note": "talking, agreeing",
+  "start": 10,
+  "len": 15
+ },
+ "talk_disagree": {
+  "src": "zeggs",
+  "file": "031_Disagreement_0_x_1_0.bvh",
+  "note": "talking, disagreeing",
+  "start": 10,
+  "len": 15
+ },
+ "talk_happy": {
+  "src": "zeggs",
+  "file": "011_Happy_0_x_1_0.bvh",
+  "note": "talking happily",
+  "start": 40,
+  "len": 15
+ },
+ "talk_pensive": {
+  "src": "zeggs",
+  "file": "039_Pensive_0_x_1_0.bvh",
+  "note": "talking thoughtfully",
+  "start": 10,
+  "len": 15
+ },
+ "talk_relaxed": {
+  "src": "zeggs",
+  "file": "016_Relaxed_0_x_1_0.bvh",
+  "note": "talking, relaxed",
+  "start": 10,
+  "len": 15
+ },
+ "idle": {
+  "src": "100style",
+  "file": "Neutral_ID.bvh",
+  "note": "standing idle, neutral (male performer) - male mentors' clip idle",
+  "start": 4,
+  "len": 16
+ },
+ "yoga_warrior": {
+  "src": "cmu",
+  "file": "113_28.bvh",
+  "note": "yoga - wide lunge (warrior) holds",
+  "start": 9.5,
+  "len": 12
+ },
+ "climb_wall": {
+  "src": "cmu",
+  "file": "143_37.bvh",
+  "note": "climb up and down ladder (also used for climbing)"
+ }
+}

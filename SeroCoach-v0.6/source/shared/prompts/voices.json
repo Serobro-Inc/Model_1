@@ -1,0 +1,144 @@
+{
+ "_comment": "Per-coach neural TTS voices (Microsoft Edge neural voices via edge-tts, DESIGN.md 10.3). rate: '+N%'/'-N%', pitch: '+NHz'/'-NHz'. The user can override per coach with any voice from GET /api/voices. 'character' is a note for humans, not sent to the TTS.",
+ "engine": "edge-tts",
+ "default": {
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ "fallback_voice": "en-US-AvaMultilingualNeural",
+ "_gender_comment": "Each coach voice must match the gender of the body it is drawn on (sim/web/lifelike.js AVATARS[].body / CAST). The server swaps to the same-gender fallback below when the client reports a different body gender.",
+ "fallback_by_gender": {
+  "F": "en-US-AvaMultilingualNeural",
+  "M": "en-US-AndrewMultilingualNeural"
+ },
+ "coaches": {
+  "main": {
+   "voice": "en-US-AvaMultilingualNeural",
+   "gender": "F",
+   "rate": "+0%",
+   "pitch": "+0Hz",
+   "character": "warm, confident, natural best friend (default body is female, mpfb)"
+  },
+  "nova": {
+   "voice": "en-US-EmmaMultilingualNeural",
+   "gender": "F",
+   "rate": "+4%",
+   "pitch": "+0Hz",
+   "character": "energetic, bright, pushes you"
+  },
+  "kade": {
+   "voice": "en-US-AndrewMultilingualNeural",
+   "gender": "M",
+   "rate": "-3%",
+   "pitch": "+0Hz",
+   "character": "confident, low, unhurried"
+  },
+  "hale": {
+   "voice": "en-IN-NeerjaExpressiveNeural",
+   "gender": "F",
+   "rate": "+0%",
+   "pitch": "+0Hz",
+   "character": "warm, practical, direct systems architect (spec rev 4: 38, Southern European woman)"
+  },
+  "sage": {
+   "voice": "en-US-BrianMultilingualNeural",
+   "gender": "M",
+   "rate": "-5%",
+   "pitch": "+0Hz",
+   "character": "calm, deep, unhurried scholar (spec rev 4: 64, West Asian man)"
+  },
+  "vessa": {
+   "voice": "en-US-ChristopherNeural",
+   "gender": "M",
+   "rate": "-6%",
+   "pitch": "+0Hz",
+   "character": "calm, soft, grounding elder (spec rev 4: 72, synthetic, South Asian design)"
+  },
+  "health": {
+   "voice": "en-US-BrianMultilingualNeural",
+   "gender": "M",
+   "rate": "+3%",
+   "pitch": "+0Hz",
+   "character": "upbeat, casual fitness coach"
+  },
+  "nutrition": {
+   "voice": "en-US-EmmaMultilingualNeural",
+   "gender": "F",
+   "rate": "+0%",
+   "pitch": "+0Hz",
+   "character": "cheerful, practical"
+  },
+  "sleep": {
+   "voice": "en-US-AvaMultilingualNeural",
+   "gender": "F",
+   "rate": "-6%",
+   "pitch": "+0Hz",
+   "character": "gentle, slow, soothing"
+  },
+  "mind": {
+   "voice": "en-US-AvaMultilingualNeural",
+   "gender": "F",
+   "rate": "-3%",
+   "pitch": "+0Hz",
+   "character": "considerate, comforting"
+  },
+  "social": {
+   "voice": "en-AU-WilliamMultilingualNeural",
+   "gender": "M",
+   "rate": "+2%",
+   "pitch": "+0Hz",
+   "character": "friendly, tactful"
+  },
+  "career": {
+   "voice": "en-IN-NeerjaExpressiveNeural",
+   "gender": "F",
+   "rate": "+2%",
+   "pitch": "+0Hz",
+   "character": "pragmatic, expressive"
+  },
+  "learning": {
+   "voice": "en-US-AndrewMultilingualNeural",
+   "gender": "M",
+   "rate": "+2%",
+   "pitch": "+0Hz",
+   "character": "lively study buddy"
+  },
+  "money": {
+   "voice": "en-US-EmmaMultilingualNeural",
+   "gender": "F",
+   "rate": "-2%",
+   "pitch": "+0Hz",
+   "character": "calm, clear money coach"
+  },
+  "spirit": {
+   "voice": "en-AU-WilliamMultilingualNeural",
+   "gender": "M",
+   "rate": "-6%",
+   "pitch": "+0Hz",
+   "character": "quiet, reflective"
+  },
+  "focus": {
+   "voice": "en-US-EmmaMultilingualNeural",
+   "gender": "F",
+   "rate": "+5%",
+   "pitch": "+0Hz",
+   "character": "crisp, quick"
+  },
+  "confidence": {
+   "voice": "en-US-AvaMultilingualNeural",
+   "gender": "F",
+   "rate": "+3%",
+   "pitch": "+0Hz",
+   "character": "encouraging, pleasant"
+  },
+  "safety": {
+   "voice": "en-US-EricNeural",
+   "gender": "M",
+   "rate": "-4%",
+   "pitch": "+0Hz",
+   "character": "clear, steady, calm authority"
+  }
+ },
+ "_voices_comment": "2026-11-22: only the newest conversational neural voices (Ava, Emma, Andrew, Brian, William, Neerja), natural pitch everywhere: pitch shifts made voices sound computerised."
+}
