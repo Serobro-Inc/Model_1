@@ -21,6 +21,14 @@ except Exception:
     pass
 
 
+SKIPPED = []
+
+
+def skip(name, why):
+    SKIPPED.append(name)
+    print('SKIP ' + name + '  - ' + why, flush=True)
+
+
 def check(name, ok, detail=''):
     RESULTS.append((name, bool(ok)))
     print(('PASS ' if ok else 'FAIL ') + name + (('  - ' + str(detail)) if detail != '' else ''), flush=True)
@@ -28,6 +36,8 @@ def check(name, ok, detail=''):
 
 def test_data():
     subs = F.tufts_subjects()
+    if not subs:
+        return skip('tufts data checks', 'tufts_whole_data.zip not found in ' + F.FNIRS_DIR)
     check('tufts: 68 subjects in the zip', len(subs) == 68, len(subs))
     t = F.load_tufts(subs[0])
     labs = set(t['labels'])
@@ -84,6 +94,8 @@ def test_short_separation():
 
 
 def test_pipeline_block():
+    if not F.tufts_subjects():
+        return skip('tufts pipeline checks', 'dataset not installed')
     r = F.Replay()
     st = r.select('tufts', F.tufts_subjects()[0], speed=1, mode='replay', start_s=90)
     check('replay select tufts', st['active'] and st['cfg']['dataset'] == 'tufts', st['cfg'])
@@ -111,6 +123,8 @@ def test_pipeline_block():
 
 
 def test_model(retrain):
+    if not F.tufts_subjects():
+        return skip('load model accuracy', 'tufts dataset not installed')
     if retrain or not os.path.isfile(F.MODEL_PATH):
         print('training load model (cross-subject CV)...', flush=True)
         F._MODEL = None
@@ -156,6 +170,15 @@ def test_http():
         src = http(base, '/api/fnirs/sources')
         ids = [d['id'] for d in src['datasets']]
         check('GET /api/fnirs/sources lists tufts + hot2000 with credits', ids == ['tufts', 'hot2000'] and all(d['credit']['license'] == 'CC BY 4.0' for d in src['datasets']), ids)
+        if not F.tufts_subjects():
+            miss = None
+            try:
+                http(base, '/api/fnirs/select', {'dataset': 'tufts', 'subject': '1'})
+            except urllib.error.HTTPError as e:
+                miss = e.code
+            check('missing dataset -> 400 (not 500)', miss == 400, miss)
+            skip('HTTP replay streams', 'datasets not installed')
+            return
         sel = http(base, '/api/fnirs/select', {'dataset': 'tufts', 'subject': '1', 'speed': 20, 'mode': 'scenario'})
         check('POST /api/fnirs/select tufts scenario', sel['active'] and sel['cfg']['mode'] == 'scenario', sel['cfg'])
         time.sleep(2.0)
@@ -198,5 +221,5 @@ if __name__ == '__main__':
             traceback.print_exc()
             check('exception in ' + getattr(fn, '__name__', 'test'), False, e)
     bad = [n for n, ok in RESULTS if not ok]
-    print('\n%d/%d passed in %.0f s' % (len(RESULTS) - len(bad), len(RESULTS), time.time() - t0))
+    print('\n%d/%d passed, %d skipped, in %.0f s' % (len(RESULTS) - len(bad), len(RESULTS), len(SKIPPED), time.time() - t0))
     sys.exit(1 if bad else 0)

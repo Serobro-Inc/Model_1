@@ -103,6 +103,14 @@ def _zip(name):
     return zipfile.ZipFile(p) if os.path.isfile(p) else None
 
 
+def _zip_required(name):
+    """Like _zip, but a missing dataset is a clear OSError (the API answers 400), not a None used as a context manager."""
+    z = _zip(name)
+    if z is None:
+        raise FileNotFoundError('dataset not installed: %s (expected in %s)' % (name, FNIRS_DIR))
+    return z
+
+
 _CACHE = {}
 _CACHE_LOCK = threading.Lock()
 
@@ -131,7 +139,7 @@ def tufts_subjects():
 def load_tufts(sub):
     """-> dict(fs, names, rows=[[8 floats]], labels=[int])"""
     def ld():
-        with _zip(TUFTS_ZIP) as z:
+        with _zip_required(TUFTS_ZIP) as z:
             txt = z.read('whole_data/sub_%d.csv' % int(sub)).decode('utf-8')
         rd = csv.reader(io.StringIO(txt))
         hdr = next(rd)
@@ -177,7 +185,7 @@ def load_hot(subject, session):
     def ld():
         exp, sid = subject.split('/')
         folder = ('Main' if exp == 'main' else 'Preliminary') + '_Experiment'
-        with _zip(HOT_ZIP) as z:
+        with _zip_required(HOT_ZIP) as z:
             pre = '%s/%s/%s_%s/' % (folder, sid, sid, session)
             trials = sorted((n for n in z.namelist() if n.startswith(pre) and n.endswith('.csv')),
                             key=lambda n: int(re.search(r'_(\d+)\.csv$', n).group(1)))

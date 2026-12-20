@@ -6,9 +6,9 @@ cd /d "%~dp0"
 rem works from the project folder or from the package top level (where the project is in .\source)
 if not exist "sim\run_sim.py" if exist "source\sim\run_sim.py" cd /d "%~dp0source"
 where python >nul 2>nul || (echo Python 3.10+ is needed: https://www.python.org/downloads/ & pause & exit /b 1)
-python -c "import PIL, truststore, edge_tts, litert_lm" 2>nul || (
-  echo Installing Python packages: pillow truststore edge-tts numpy pymupdf litert-lm ...
-  python -m pip install --user -q pillow truststore edge-tts numpy pymupdf litert-lm
+python -c "import PIL, truststore, edge_tts, litert_lm, tzdata" 2>nul || (
+  echo Installing Python packages: pillow truststore edge-tts numpy pymupdf litert-lm tzdata ...
+  python -m pip install --user -q pillow truststore edge-tts numpy pymupdf litert-lm tzdata
 )
 if "%ANTHROPIC_API_KEY%"=="" (
   echo.
