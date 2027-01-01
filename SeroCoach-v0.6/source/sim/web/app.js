@@ -271,7 +271,7 @@ function loop() {
   if (derivedAcc > 5) { derivedAcc = 0; api('sensors', { sensors: sensors(), profile: profilePayload() }).then(r => showDerived(r.derived)).catch(() => {}); }
   // proactive
   const n = clamp(+$('proN').value || 600, 5, 3600);
-  if ($('proOn').checked && !S.busy && !S.exercise && Date.now() - S.lastProactive > n * 1000 && !speaking()) { S.lastProactive = Date.now(); turn({ proactive: true }); }
+  if ($('proOn').checked && !S.busy && !S.listening && !S.exercise && Date.now() - S.lastProactive > n * 1000 && !speaking()) { S.lastProactive = Date.now(); turn({ proactive: true }); }
   updateLabels(); placeReadout(); placeSources();
   requestAnimationFrame(loop);
 }
@@ -284,29 +284,56 @@ function showDerived(d) { if (!d) return; const st = (d.states || []).join(', ')
 let rec = null, recOn = false, recText = '', recTimer = null;
 const MIC_SILENCE_MS = 2500;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+// ---- listening: while the mic is on the user has the floor. A reply still on its way is held, not spoken (it used to start talking
+// over the user, and the mic heard it); it is used after all when nothing was said. S.listening also holds back check-ins, reminders, PC tasks.
+const NOD_MS = 4000;
+let held = null, nodAt = 0, heardFinal = 0;
+function listenStart() {
+  S.listening = true; nodAt = performance.now(); heardFinal = 0;
+  const was = turnSeq, waiting = inflight > 0;
+  hush();                                              // stops the voice and moves turnSeq on: the reply on its way is no longer current
+  held = waiting ? { seq: was, now: turnSeq, got: null } : null;
+  setMood(null); companion.emote('calm'); status('listening', 'live');
+}
+function listenEnd(said) {
+  if (!S.listening) return; S.listening = false;
+  const h = held; held = null;
+  if (!said) status(inflight ? 'thinking' : 'ready', inflight ? 'busy' : 'live');
+  if (said || !h || turnSeq !== h.now) return;
+  turnSeq = h.seq;                                     // nothing was said: the held reply is current again
+  if (h.got) { h.got._seq = h.seq; renderTurn(h.got.turn, h.got); }
+}
+// the mentor reacts while the user is still talking: the face follows the news, a small nod when a phrase is finished
+function listenReact(text, finals) {
+  const m = moodOf(text);
+  if (m && m !== curMood) { setMood(m); companion.emote(m === 'sad' ? 'concerned' : 'happy'); }
+  const now = performance.now();
+  if (finals > heardFinal) { heardFinal = finals; if (now - nodAt > NOD_MS) { nodAt = now; companion.gesture('nod', 1.2); } }
+}
 function micDone() {   // stop listening and send what was heard (once)
   clearTimeout(recTimer); recTimer = null;
   const t = recText.trim(); recText = '';
   if (recOn) { recOn = false; try { rec.stop(); } catch (e) { /* already stopped */ } }
   $('mic').classList.remove('rec');
-  if (t) { $('say').value = t; sendText(); }
+  if (t) { $('say').value = t; sendText(); } else listenEnd(false);
 }
 if (SR) {
   rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.interimResults = true; rec.continuous = true;
   rec.onresult = e => {
     let fin = '', tmp = ''; for (const r of e.results) (r.isFinal ? (fin += r[0].transcript + ' ') : (tmp += r[0].transcript));
     recText = (fin + tmp).replace(/\s+/g, ' ').trim(); $('say').value = recText;
+    if (recOn) listenReact(recText, [...e.results].filter(r => r.isFinal).length);
     clearTimeout(recTimer); recTimer = setTimeout(micDone, MIC_SILENCE_MS);   // every new word restarts the silence timer
   };
   rec.onend = () => { if (recOn) micDone(); };   // Chrome may end a long session itself: send what we have
-  rec.onerror = e => { if (e.error === 'no-speech') return; recOn = false; recText = ''; clearTimeout(recTimer); $('mic').classList.remove('rec'); status('mic: ' + e.error); };
+  rec.onerror = e => { if (e.error === 'no-speech') return; recOn = false; recText = ''; clearTimeout(recTimer); $('mic').classList.remove('rec'); listenEnd(false); status('mic: ' + e.error); };
 } else $('mic').title = 'Speech recognition is not available in this browser; type instead';
 $('mic').onclick = () => { if (!rec) { $('say').focus(); return; } if (recOn) { micDone(); return; }
-  try { stopSpeech(); recText = ''; $('say').value = ''; rec.start(); recOn = true; $('mic').classList.add('rec'); } catch (e) { /* already started */ } };
+  try { rec.start(); recOn = true; recText = ''; $('say').value = ''; $('mic').classList.add('rec'); listenStart(); } catch (e) { /* already started */ } };
 $('send').onclick = () => sendText();
 function sendText() {
   if (recOn) { clearTimeout(recTimer); recTimer = null; recText = ''; recOn = false; try { rec.stop(); } catch (e) { /* stopped */ } $('mic').classList.remove('rec'); }
-  const t = $('say').value.trim(); if (!t) return; $('say').value = ''; turn({ text: t }); }
+  const t = $('say').value.trim(); listenEnd(!!t); if (!t) return; $('say').value = ''; turn({ text: t }); }
 
 // ------------------------------------------------------------------ speech out
 let voices = [];
@@ -361,12 +388,25 @@ async function liveCheck() {
   } catch (e) { /* server without live support */ }
 }
 setInterval(liveCheck, 5000); setTimeout(liveCheck, 1500);
-const livePost = (path, body) => fetch('./api/live/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).catch(() => {});
-function liveMood(emotion) { if (LIVE.on && emotion) livePost('mood', { emotion }); }
+const livePost = (path, body) => path === 'frame' ? liveFetch(path, body).catch(() => {}) : liveSend(path, body);
+function liveFetch(path, body, signal) { return fetch('./api/live/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}), signal }); }
+// mood, voice and stop reach Unreal in the order they were sent (the server answers requests in parallel: a "stop" could overtake the
+// sentence it was meant to stop, and the first of two moods could win). ok(): checked when its turn comes; false = no longer wanted.
+let liveQ = Promise.resolve();
+function liveSend(path, body, ok) {
+  const p = liveQ.then(async () => {
+    if (ok && !ok()) return null;
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 8000);   // a stuck request never blocks the face for long
+    try { return await liveFetch(path, body, c.signal); } catch (e) { return null; } finally { clearTimeout(t); }
+  });
+  liveQ = p; return p;
+}
+function liveMood(emotion) { if (LIVE.on && emotion) { LIVE.mood = emotion; livePost('mood', { emotion }); } }
 window.SeroSim.live = LIVE;
 async function livePlay(clip, toks, gen) {
-  const r = await fetch('./api/live/say', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ audio_b64: clip.audio_b64 }) });
-  if (!r.ok) throw new Error('live say ' + r.status);
+  const r = await liveSend('say', { audio_b64: clip.audio_b64 }, () => gen === speechGen);
+  if (gen !== speechGen) return;
+  if (!r || !r.ok) throw new Error('live say ' + (r ? r.status : 'failed'));
   await new Promise(z => setTimeout(z, LIVE.delay));                      // the streamed face is ~LIVE.delay behind: hold the voice
   if (gen !== speechGen) return;
   await new Promise((res, rej) => {
@@ -532,7 +572,9 @@ window.SeroSim.hush = hush;
 // reaction face: the mentor's listening / thinking loop becomes its sad or happy close-up until the answer has been spoken
 let moodT = null;
 let curMood = null;
-function setMood(m) { curMood = m || null; if (m) liveMood(m === 'sad' ? 'concerned' : m === 'happy' ? 'happy' : 'neutral'); try { const c = C.cur && C.cur.setMood; if (c) c(m); } catch (e) { /* no film clips */ }
+function setMood(m) { curMood = m || null; if (m) liveMood(m === 'sad' ? 'concerned' : m === 'happy' ? 'happy' : 'neutral');
+  else if (LIVE.mood && LIVE.mood !== 'calm') liveMood('calm');   // the live face relaxes too (it kept the last emotion for good)
+  try { const c = C.cur && C.cur.setMood; if (c) c(m); } catch (e) { /* no film clips */ }
   clearTimeout(moodT); if (m) moodT = setTimeout(() => setMood(null), 60000); }
 window.SeroSim.setMood = setMood;
 function earlyQueue(sentence) {
@@ -630,7 +672,7 @@ async function turn(o) {
       buf += dec.decode(value, { stream: true }); let i;
       while ((i = buf.indexOf('\n')) >= 0) { const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!line) continue;
         let m; try { m = JSON.parse(line); } catch (e) { continue; }
-        if (m.status) { status(m.status, 'busy'); if (seq === turnSeq) webStatus(m.status); }
+        if (m.status && seq === turnSeq) { status(m.status, 'busy'); webStatus(m.status); }
         // the answer's emotion, sent before its first word (prompt: "mascot" first): the face + every plain sentence's face follow it
         if (m.emotion && seq === turnSeq && !o.proactive) { const fm = { happy: 'happy', excited: 'happy', proud: 'happy', playful: 'happy', concerned: 'sad' }[m.emotion];
           if (fm) setMood(fm); liveMood(m.emotion); }
@@ -649,6 +691,7 @@ async function turn(o) {
   // check-in (or a daily reminder / PC task waiting on S.busy) started and superseded the user's reply
   inflight = Math.max(0, inflight - 1); S.busy = inflight > 0; if (seq === turnSeq) { webStatus(null); etaStop(); }
   if (got && seq === turnSeq) { got._seq = seq; try { renderTurn(got.turn, got); } catch (e) { console.warn('renderTurn', e); } status((got.meta && got.meta.mode) || 'ready', 'live'); }
+  else if (got && held && held.seq === seq) { held.got = got; if (got.turn && got.turn.safety) showSafety(got.turn.safety); }   // the user is speaking: an emergency card never waits
   else if (!got) { status('no reply', ''); if (seq === turnSeq) caption(''); }
   earlyAbort(seq);
 }
@@ -1330,4 +1373,4 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && (talking || S.busy)
 
 // the reaction face ends a few seconds after the mentor has finished speaking its answer
 let moodWasTalking = false;
-setInterval(() => { if (talking) moodWasTalking = true; else if (moodWasTalking && !S.busy) { moodWasTalking = false; clearTimeout(moodT); moodT = setTimeout(() => setMood(null), 4000); } }, 300);
+setInterval(() => { if (talking) moodWasTalking = true; else if (moodWasTalking && !S.busy && !S.listening) { moodWasTalking = false; clearTimeout(moodT); moodT = setTimeout(() => setMood(null), 4000); } }, 300);
