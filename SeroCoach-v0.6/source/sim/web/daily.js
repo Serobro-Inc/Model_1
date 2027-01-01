@@ -61,7 +61,7 @@ function deliverDue() {
   for (const r of D.due) {
     if (D.delivering.has(r.id)) continue;
     D.delivering.add(r.id);
-    const go = () => { if (S.busy) return setTimeout(go, 400); S.turn({ text: 'REMINDER ' + r.id }).finally(() => setTimeout(poll, 300)); };
+    const go = () => { if (S.busy || S.listening) return setTimeout(go, 400); S.turn({ text: 'REMINDER ' + r.id }).finally(() => setTimeout(poll, 300)); };
     go();
   }
 }
@@ -92,7 +92,7 @@ window.fetch = function (u, o) {   // ---- daily hook: hi-detail frame for visua
 // ------------------------------------------------------------------ double-tap = "what am I looking at?"
 view.addEventListener('dblclick', e => {
   if (e.target.closest('button,input,select,textarea,#dlyChips,#bar,#drawer,#modal')) return;
-  const S = SIM(); if (!S || !S.turn || S.busy) return;
+  const S = SIM(); if (!S || !S.turn || S.busy || S.listening) return;
   S.turn({ text: 'GESTURE what_is_this' });
 });
 

@@ -59,7 +59,7 @@ function deliver() {
     const key = t.id + ':' + t.state + ':' + (t.question || '');
     if (P.delivering.has(key)) continue;
     P.delivering.add(key);
-    const go = () => { if (S.busy) return setTimeout(go, 400); S.turn({ text: 'PCTASK ' + t.id }); };
+    const go = () => { if (S.busy || S.listening) return setTimeout(go, 400); S.turn({ text: 'PCTASK ' + t.id }); };
     go();
   }
 }
